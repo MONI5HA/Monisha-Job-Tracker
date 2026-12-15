@@ -11,9 +11,8 @@ import {
 } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { chromium } from "playwright-core";
-const host = "127.0.0.1:4317",
-  origin = "http://" + host,
-  dir = "db/resumes/";
+let port = 4317, host, origin;
+const dir = "db/resumes/";
 for (const d of [dir, "db/applications", "db/exports", "db/uploads"])
   await mkdir(d, { recursive: true });
 const atomic = async (path, data) => {
@@ -23,8 +22,7 @@ const atomic = async (path, data) => {
 };
 const load = async (id) =>
   JSON.parse(await readFile(dir + id + ".json", "utf8"));
-http
-  .createServer(async (req, res) => {
+const server = http.createServer(async (req, res) => {
     const send = (x, type = "application/json") => {
       res.setHeader("Content-Type", type);
       res.end(type === "application/json" ? JSON.stringify(x) : x);
@@ -147,7 +145,7 @@ http
         try {
           const page = await browser.newPage();
           await page.goto(origin + "/#print/" + id);
-          await page.waitForSelector(".print .sheet");
+          await page.waitForSelector(".print .frame .sheet");
           await page.evaluate(() => document.fonts.ready);
           const pdf = await page.pdf({
             preferCSSPageSize: true,
@@ -165,5 +163,16 @@ http
       console.error(e.message);
       res.writeHead(500).end();
     }
-  })
-  .listen(4317, "127.0.0.1", () => console.log(origin));
+  });
+server.on("error", (error) => {
+  if (error.code !== "EADDRINUSE" || port >= 4337) throw error;
+  console.log("Port " + port + " is busy. Trying " + (++port) + ".");
+  start();
+});
+server.once("listening", () => console.log("Open " + origin));
+function start() {
+  host = "127.0.0.1:" + port;
+  origin = "http://" + host;
+  server.listen(port, "127.0.0.1");
+}
+start();

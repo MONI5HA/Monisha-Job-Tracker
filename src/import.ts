@@ -2,7 +2,9 @@ import { fresh, section, entry, fields } from "./model";
 export async function parse(file: File) {
   const ext = file.name.split(".").pop()!.toLowerCase();
   if (!["txt", "json", "pdf", "docx"].includes(ext) || file.size > 10000000)
-    throw Error("Choose a PDF, DOCX, TXT or Monisha job tracker JSON file under 10 MB.");
+    throw Error(
+      "Choose a PDF, DOCX, TXT or Monisha job tracker JSON file under 10 MB.",
+    );
   const d = fresh();
   d.title = file.name.replace(/\.[^.]+$/, "");
   if (ext === "json") {
@@ -23,7 +25,7 @@ export async function parse(file: File) {
     ] as const)
       Object.assign(d, { [k]: string(o[k] ?? "") });
     if (
-      ![0, 1, 2, 3, 4, 5].includes(o.theme) ||
+      ![0, 1, 2, 3, 4, 5, 6, 7, 8].includes(o.theme) ||
       !/^#[\da-f]{6}$/i.test(o.color) ||
       !["Default", "Inter", "Georgia", "Arial"].includes(o.font)
     )
@@ -43,7 +45,6 @@ export async function parse(file: File) {
       label: string(s.label),
       items: s.items.map((x: any) => ({
         location: string(x.location ?? ""),
-        previous: string(x.previous ?? ""),
         url: string(x.url ?? ""),
         title: string(x.title),
         org: string(x.org),

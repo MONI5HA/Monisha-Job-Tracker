@@ -1,8 +1,16 @@
+import { metricCount } from "./metrics";
 import { rubric } from "./contract";
 import { type Doc } from "./model";
 import { url, filename, blocks } from "./layout";
 import strategy from "./strategy.txt";
-export type Measure = { pages: number; lines: number[]; overflow: boolean };
+export type Measure = {
+  fit?: number;
+  checks?: { label: string; issue: string }[];
+  coverage?: number[];
+  pages: number;
+  lines: number[];
+  overflow: boolean;
+};
 const count = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const split = (s: string) =>
   s
@@ -63,8 +71,8 @@ export function audit(d: Doc, m: Measure) {
     !url(d.linkedin)
   )
     warnings.push("Complete the header, including LinkedIn and GitHub links.");
-  if (d.theme !== 5)
-    warnings.push("Restore Monisha · ATS in Design for the reference layout.");
+  if (d.theme < 5)
+    warnings.push("Choose Executive Navy in Design for the reference layout.");
   if (summary < 40 || summary > 65)
     warnings.push(
       "Summary has " +
@@ -84,13 +92,7 @@ export function audit(d: Doc, m: Measure) {
     !/\bolg\b|ontario lottery/i.test(jobs[0]?.org) ||
     !/cognizant/i.test(jobs[1]?.org)
   )
-    warnings.push(
-      "Use two employers in order, OLG then Cognizant. Consolidate OLG roles without losing their dates.",
-    );
-  if (jobs.length && !jobs[0].previous)
-    warnings.push(
-      "Record the co-op title and dates separately under OLG. Date Level 2 only from the actual transition.",
-    );
+    warnings.push("Use two employers in order, OLG then Cognizant.");
   if (!items(/education/i).some((x) => x.title && x.org))
     warnings.push("Confirm degree and institution.");
   if (!d.job.trim() || !d.company || !d.target)
@@ -151,10 +153,7 @@ export function audit(d: Doc, m: Measure) {
       seen.add(text.toLowerCase());
       if (!/\b(by|using|via|through|with|in|on)\b/i.test(text))
         tips.push("Check technical method.");
-      const metric =
-        /\d+(?:\.\d+)?(?:%|x\b|\+|\s+(?:hours|minutes|users|services|APIs|applications|teams|records|days|ms|seconds))/i.test(
-          text,
-        );
+      const metric = metricCount(text) > 0;
       if (
         !metric &&
         !/reduc|improv|enabl|increas|support|accelerat|prevent|eliminat|sav(ed|ing)|cutting/i.test(
@@ -310,9 +309,9 @@ export function Review({
       <details>
         <summary>Experience bullets · {bullets.length}</summary>
         <p>
-          {bullets.filter((b) => b.metric).length} possible metrics. Aim for
-          30–50% only when verified. Review action, scope, method, impact and
-          credibility.
+          {bullets.filter((b) => b.metric).length} bullets with possible
+          metrics. Keep at most one verified metric per employer. Review action,
+          scope, method, impact and credibility.
         </p>
         {bullets.map((b, i) => {
           const key = b.employer + i + b.text;

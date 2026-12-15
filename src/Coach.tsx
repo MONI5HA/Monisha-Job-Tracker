@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import type { Doc } from "./model";
 import { type Measure } from "./Review";
-import { Paper } from "./Paper";
-import { draft, report } from "./contract";
-import { check, input, reviewText, applyDraft } from "./tailor";
+
+import { report } from "./contract";
+import { check, input, reviewText } from "./tailor";
 import { filename } from "./layout";
-async function call(mode: string, data: ReturnType<typeof input>) {
+export async function call(mode: string, data: unknown) {
   const res = await fetch("/ai", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -24,20 +24,17 @@ export function Coach({
   master,
   m,
   set,
-  create,
 }: {
   d: Doc;
   master?: Doc;
   m: Measure;
   set: (patch: Partial<Doc>) => void;
-  create: (x: Doc, p: number) => void;
 }) {
   const [status, config] = useState<{ enabled: boolean; model: string }>(),
     [busy, wait] = useState(""),
     [error, fail] = useState(""),
-    [candidate, preview] = useState<Doc>(),
     [confirmSource, verify] = useState(false);
-  const measured = useRef<(m: Measure) => void>(() => {});
+
   const sync = () =>
     fetch("/ai-status")
       .then((r) => r.json())
@@ -56,60 +53,35 @@ export function Coach({
   const snapshot = rSource(d);
   const ready = status?.enabled && !reason && confirmSource;
   const r = d.review || {};
-  async function run(rewrite: boolean) {
+  async function run() {
     if (!ready || busy) return;
     fail("");
     try {
-      let doc = d,
-        metrics = m;
       const initial = input(d, source, m);
       if (!master && snapshot)
         initial.sources = [
           ...snapshot,
           ...initial.sources.filter((x) => x.id.startsWith("verified.")),
         ];
-      wait(
-        rewrite
-          ? "Writing and revising the experience section…"
-          : "Checking the career story…",
-      );
-      const result = rewrite
-        ? draft.parse(await call("draft", initial))
-        : undefined;
-      if (result) {
-        doc = applyDraft(d, result);
-        metrics = await new Promise<Measure>((resolve) => {
-          measured.current = resolve;
-          preview(doc);
-        });
-      }
-      wait("Checking every bullet and the full career story…");
-      const data = input(doc, source, metrics);
-      data.sources = initial.sources;
+      wait("Checking the career story…");
+      const data = initial;
       const review = report.parse(await call("review", data));
       const notes = {
-        ...reviewText(review, data, result),
+        ...reviewText(review, data),
         aiSource: JSON.stringify(
           data.sources.filter((s) => !s.id.startsWith("verified.")),
         ),
       };
-      if (result) create({ ...doc, review: notes }, 2);
-      else set({ review: { ...r, ...notes } });
+      set({ review: { ...r, ...notes, reviewError: "" } });
       verify(false);
     } catch (e) {
       fail(e instanceof Error ? e.message : "Review failed. No edits made.");
     } finally {
       wait("");
-      preview(undefined);
     }
   }
   return (
     <section className="coach">
-      {candidate && (
-        <div className="proof">
-          <Paper d={candidate} onMeasure={measured.current} />
-        </div>
-      )}
       {busy && <div className="busy">{busy}</div>}
       <b>AI experience review</b>
       <p>
@@ -122,7 +94,16 @@ export function Coach({
           Refresh connection
         </button>
       )}
-      <p>{reason || "Ready for an evidence review."}</p>
+      <p aria-live="polite">
+        <b>
+          {reason ||
+            (!status?.enabled
+              ? "Waiting for API configuration."
+              : !confirmSource
+                ? "Confirm your source below to enable both buttons."
+                : "Ready to review or tailor.")}
+        </b>
+      </p>
       <label>
         <input
           type="checkbox"
@@ -150,10 +131,7 @@ export function Coach({
         layout measurements to OpenAI. Contact fields are excluded. Remove
         confidential details from free text. API charges apply.
       </p>
-      <button className="primary" disabled={!ready} onClick={() => run(true)}>
-        Tailor a new copy · 3 calls
-      </button>
-      <button disabled={!ready} onClick={() => run(false)}>
+      <button disabled={!ready} onClick={() => run()}>
         Review current version · 1 call
       </button>
       {error && <p role="alert">{error}</p>}

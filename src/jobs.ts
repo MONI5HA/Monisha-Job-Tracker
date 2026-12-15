@@ -61,9 +61,7 @@ export function facts(d?: Doc) {
   return (
     d?.sections.flatMap((s, i) =>
       s.items.flatMap((x, j) => {
-        const header = [x.title, x.org, x.dates, x.previous]
-          .filter(Boolean)
-          .join(" | ");
+        const header = [x.title, x.org, x.dates].filter(Boolean).join(" | ");
         return [header, ...x.text.split("\n")]
           .map((line, k) => ({
             id: [i + 1, j + 1, k].join("."),
@@ -138,3 +136,27 @@ export const due = (j: Job) =>
     (j.follow && j.follow <= today()) ||
     (!j.applied && j.deadline && j.deadline <= today())
   );
+
+export function applicationFor(d: Doc, jobs: Job[]) {
+  const prior = d.applicationId
+    ? jobs.find((j) => j.id === d.applicationId)
+    : jobs.find((j) => j.resume === d.id || j.submitted?.id === d.id);
+  if (prior?.submitted) return prior;
+  const start = prior || { ...blank(d.id), id: d.applicationId || d.id };
+  const updated = {
+    ...start,
+    role: d.target || start.role || d.role,
+    company: d.company || start.company,
+    description: d.job || start.description,
+    location: start.location || d.market,
+    resume: d.id,
+    updated: Date.now(),
+  };
+  if (!["Saved", "Preparing"].includes(start.status))
+    return {
+      ...updated,
+      submitted: structuredClone(d),
+      applied: start.applied || today(),
+    };
+  return moveJob(updated, "Applied", d);
+}

@@ -13,6 +13,7 @@ export type Block = {
   runs: Run[];
   date?: string;
   experience?: boolean;
+  credential?: boolean;
 };
 export function url(s: string) {
   if (!s?.trim()) return;
@@ -49,8 +50,23 @@ export function blocks(d: Doc) {
   add(
     "contact",
     join([
-      { text: d.phone },
-      { text: d.city },
+      {
+        text:
+          d.theme >= 6
+            ? d.phone.replace(
+                /^(?:\+?1)?(\d{3})(\d{3})(\d{4})$/,
+                (_, a, b, c) =>
+                  (d.phone.length > 10 ? "+1 " : "") +
+                  "(" +
+                  a +
+                  ") " +
+                  b +
+                  "-" +
+                  c,
+              )
+            : d.phone,
+      },
+      { text: d.city.replace(/,\s*/g, ", ") },
       { text: d.email, href: d.email ? "mailto:" + d.email : undefined },
       ...[
         [d.linkedin, "LinkedIn"],
@@ -65,6 +81,7 @@ export function blocks(d: Doc) {
       proj = /project/i.test(s.label),
       skills = /skills/i.test(s.label);
     const start = a.length;
+    const summary = /summary|^(professional )?profile$/i.test(s.label.trim());
     for (const x of s.items) {
       const date =
         edu && !d.educationDates ? "" : x.dates?.replace(/\s+[-—]\s+/g, " – ");
@@ -80,11 +97,10 @@ export function blocks(d: Doc) {
       );
       if (proj && x.org)
         add("stage", [{ text: "Tech: ", bold: true }, { text: x.org }]);
-      if (exp && x.previous) add("stage", [{ text: x.previous }]);
+      if (summary) continue;
       for (const raw of x.text.split("\n").filter((t) => t.trim())) {
         const line = raw.trim().replace(/^[-•]\s*/, "");
-        const isBullet =
-          exp || proj || /summary/i.test(s.label) || /^[-•] /.test(raw);
+        const isBullet = exp || proj || /^[-•] /.test(raw);
         const k = line.indexOf(":");
         add(
           isBullet ? "bullet" : "para",
@@ -93,11 +109,30 @@ export function blocks(d: Doc) {
                 { text: line.slice(0, k + 1), bold: true },
                 { text: line.slice(k + 1) },
               ]
-            : rich(line),
+            : rich(
+                d.theme >= 6 && isBullet && !line.includes("**")
+                  ? line.replace(
+                      /\b\d+(?:\.\d+)?(?:%|x\b|\+? (?:users|services|APIs|teams|hours|minutes|applications)\b)/i,
+                      "**$&**",
+                    )
+                  : line,
+              ),
           "",
           exp,
         );
       }
+    }
+    if (summary) {
+      const paragraph = s.items
+        .flatMap((x) => x.text.split(/\r?\n/))
+        .map((l) => l.trim().replace(/^(?:[•●▪]|[-*]\s)\s*/, ""))
+        .filter(Boolean)
+        .join(" ");
+      if (paragraph) add("para", rich(paragraph));
+    }
+    if (edu || /certificat|credential/i.test(s.label)) {
+      for (const row of a.slice(start))
+        if (row.type === "position") row.credential = true;
     }
     if (a.length > start)
       a.splice(start, 0, {

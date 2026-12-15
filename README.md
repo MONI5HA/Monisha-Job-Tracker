@@ -6,23 +6,23 @@ For a fresh install run `npm ci`, then `PLAYWRIGHT_BROWSERS_PATH=.browsers node 
 
 The server binds to loopback. No login or encryption is provided. Use on a trusted computer. Back up db/ regularly. JSON backups include job descriptions. Deleting a resume removes its editable JSON only. Originals and exported files remain in db/uploads and db/exports. Automatic PDF export replaces the previous PDF for that resume ID. If Chromium is unavailable choose Save as PDF with Letter paper at 100%, no margins, background graphics enabled and headers and footers disabled.
 
-Templates start blank. Import extracts text and common headings from text-based PDFs, DOCX and TXT files. Review imported text before applying. Only Monisha job tracker JSON preserves all editable fields. Job match measures literal keyword coverage and offers seven checks. It cannot predict hiring outcomes.
+Templates start blank. Import extracts text and common headings from text-based PDFs, DOCX and TXT files. Review imported text before applying. Only Monisha job tracker JSON preserves all editable fields.
 
 ## Personal application workflow
 
-New resume uses Monisha · ATS by default. The template is blank until you enter facts. The screenshot is a styling reference only. Keep official OLG roles and separate dates together, then Cognizant. The education date checkbox defaults off. Skill lines use Category followed by a colon and the technologies. Use **bold** for short highlights.
+New resumes use Executive Navy by default. Minimal Black and Modern Slate share the same single-column structure. Switch designs in Design. Expand Visual quality in the editor to inspect spacing, bullet lengths, date alignment, page use and wrapping. PDF downloads also compare extracted text and page count against the preview. Manual print and Word exports can paginate differently. The template is blank until you enter facts. The screenshot is a styling reference only. Use the verified OLG title and dates, followed by Cognizant. The education date checkbox defaults off. Skill lines use Category followed by a colon and the technologies. Use **bold** for short highlights.
 
-When ready, import your master, check every field, then mark it as the master in Content. Use Tailor a copy on the dashboard. In Job match add the target details and paste one requirement per line. Read the complete guide under Full writing guidelines. The source is src/strategy.txt. The app offers local checks and manual evidence review. No model processes the guide or verifies claims. Download a separate review or a private tailoring brief from Job match. Reassess scores after edits.
+Open Resume Builder and select a saved master or create one. Masters may span two pages. Paste the job description and build a separate one-page copy. Review omissions and edit the copy. Under Work Experience, expand Improve for an employer to preview an edit with optional verified facts. Download PDF, then use Job applied to record a local snapshot after submitting externally.
 
 The editable Word export in Content uses the ATS format. Word can paginate differently from the browser. Verify page breaks before submitting. Run npm test to check default settings, output naming, and DOCX content.
 
 ## Optional OpenAI experience review
 
-Use Node 24. Set OPENAI_API_KEY in .env/secrets and refresh the connection in Job match. Optional OPENAI_MODEL defaults to gpt-5.4-mini and must support the Responses API and structured outputs. Keep .env/ private. Restart after removing an environment key loaded at startup.
+Use Node 24. Set OPENAI_API_KEY in .env/secrets and restart the server. Optional OPENAI_MODEL defaults to gpt-5.4-mini and must support the Responses API and structured outputs. Keep .env/ private. Restart after removing an environment key loaded at startup.
 
 The local editor, manual rubric and keyword checks work offline. Only the AI actions send data to OpenAI. They include the strategy, resume sections, verified source facts, application and job details, and layout measurements. Header contact fields and manual review notes are excluded. Remove identifying or confidential details in free text before running. Requests set store to false. Charges apply even if a later check fails.
 
-Confirm the master, or a verified current resume if no master exists. Use two structured Work Experience entries in order, OLG and Cognizant. Enter the OLG co-op role and dates in the earlier role field. Tailor a new copy makes three requests for writing, revision and independent review of the measured draft. Review current version makes one request. AI checks are fallible. Check the original sources and visually inspect the exported file. The AI cannot inspect a PDF or verify employment independently. The separate report and evidence snapshot are local and included in JSON backups. Recheck after edits.
+Confirm the master, or a verified current resume if no master exists. Use two structured Work Experience entries in order, OLG and Cognizant. Build one-page resume makes three requests for writing, revision and independent review of the measured draft. Review current version makes one request. AI checks are fallible. Check the original sources and visually inspect the exported file. The AI cannot inspect a PDF or verify employment independently. The separate report and evidence snapshot are local and included in JSON backups. Recheck after edits. Each employer correction preview uses one call. Shared AI instructions live in src/builder-rules.txt. The extended guide remains in src/strategy.txt.
 
 ## Applications and job analyzer
 

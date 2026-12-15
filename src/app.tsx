@@ -1,6 +1,10 @@
+import { metricCount } from "./metrics";
+import { Builder, Correction } from "./Builder";
+import { applicationFor, type Job } from "./jobs";
+import { verifyPDF } from "./visual";
 import { Tracker } from "./Tracker";
 import { BriefcaseBusiness, Sparkles } from "lucide-react";
-import { Coach } from "./Coach";
+import { Scan } from "./Scan";
 import { Review, audit, resetReview, type Measure } from "./Review";
 import { filename } from "./layout";
 import React, { useState, useRef } from "react";
@@ -58,7 +62,10 @@ const api = async (path: string, data?: unknown) => {
         }
       : {},
   );
-  if (!r.ok) throw Error("Local server error. Check that Monisha job tracker is running.");
+  if (!r.ok)
+    throw Error(
+      "Local server error. Check that Monisha job tracker is running.",
+    );
   return r;
 };
 const download = (b: Blob, title: string) => {
@@ -78,111 +85,114 @@ const logo = (
         />
       </svg>
     </i>
-    <span>Monisha <span>job tracker</span></span>
+    <span>
+      Monisha <span>job tracker</span>
+    </span>
   </div>
 );
-const samples = [5, 0, 1, 2, 3, 4].map((i) => demo(i));
-const sample = samples[0];
-sample.sections = [
-  sample.sections[0],
-  sample.sections[3],
-  sample.sections[1],
-  sample.sections[2],
-];
-sample.sections[0].label = "Professional Summary";
-sample.sections[1].label = "Technical Skills";
-sample.sections[1].items[0].text =
-  "Languages: TypeScript, Python, SQL\nCloud: AWS, Docker\nDatabases: PostgreSQL";
-sample.sections[2].label = "Work Experience";
+const samples = [6, 7, 8, 5, 0, 1, 2, 3, 4].map((i) => demo(i));
+for (const sample of samples.slice(0, 4)) {
+  sample.sections = [
+    sample.sections[0],
+    sample.sections[3],
+    sample.sections[1],
+    sample.sections[2],
+  ];
+  sample.sections[0].label = "Professional Summary";
+  sample.sections[1].label = "Technical Skills";
+  sample.sections[1].items[0].text =
+    "Languages: TypeScript, Python, SQL\nCloud: AWS, Docker\nDatabases: PostgreSQL";
+  sample.sections[2].label = "Work Experience";
+}
 
-function Match({
-  create,
+function ReviewPanel({
   d,
-  set,
-  m,
   master,
+  m,
+  set,
 }: {
-  create: (x: Doc, p: number) => void;
-  master?: Doc;
   d: Doc;
+  master?: Doc;
   m: Measure;
-  set: (x: Partial<Doc>) => void;
+  set: (patch: Partial<Doc>) => void;
 }) {
-  const { checks, hit, miss, score } = analyze(d);
   return (
     <>
-      <h2>Job match</h2>
-      <div className="pair">
-        {(["company", "target", "market"] as const).map((k, i) => (
-          <label key={k}>
-            {["Company", "Target job title", "Target location"][i]}
+      <h2>Resume scan</h2>
+      <details open={!d.job.trim()}>
+        <summary>
+          Job details · {d.company} {d.target}
+        </summary>
+        <div className="pair">
+          <label>
+            Company
             <input
-              value={d[k] ?? ""}
-              onChange={(e) => set({ [k]: e.target.value })}
+              value={d.company}
+              onChange={(e) => set({ company: e.target.value })}
             />
           </label>
-        ))}
+          <label>
+            Target title
+            <input
+              value={d.target}
+              onChange={(e) => set({ target: e.target.value })}
+            />
+          </label>
+        </div>
         <label>
-          Page target
-          <select
-            value={d.length}
-            onChange={(e) => set({ length: e.target.value })}
-          >
-            <option>Auto</option>
-            <option>1</option>
-            <option>2</option>
-          </select>
+          Job description
+          <textarea
+            rows={5}
+            value={d.job}
+            onChange={(e) => set({ job: e.target.value })}
+          />
         </label>
-      </div>
-      <p>
-        Paste a job description. Keyword checks run locally. AI review is
-        optional.
-      </p>
-      <textarea
-        rows={6}
-        placeholder="Paste job description…"
-        value={d.job}
-        onChange={(e) => set({ job: e.target.value })}
-      />
-      <Coach key={d.id} d={d} master={master} set={set} m={m} create={create} />
-      <Review master={master} d={d} set={set} m={m} />
-      {score !== null && (
-        <div className="report">
-          <h2>{score}% keyword coverage</h2>
-          <progress value={score} max={100} />
-          <p>
-            Exact matches among {hit.length + miss.length} unique terms after
-            filtering common words. This is an estimate, not an employer’s ATS
-            score.
-          </p>
-          <b>Missing · {miss.length}</b>
-          <p>Only add terms that reflect your experience.</p>
-          <div>
-            {miss.map((w) => (
-              <em key={w}>{w}</em>
-            ))}
-          </div>
-          <h4>Present in text · {hit.length}</h4>
-          {hit.map((w) => (
-            <em className="good" key={w}>
-              {w}
-            </em>
-          ))}
-        </div>
+        {d.target.trim() && d.target !== d.role && (
+          <button className="link" onClick={() => set({ role: d.target })}>
+            Use target title as headline
+          </button>
+        )}
+      </details>
+      <Scan key={d.id} d={d} master={master} />
+      {d.review?.aiFlags && !d.review.aiStale && (
+        <p className="warn" style={{ whiteSpace: "pre-line" }}>
+          {d.review.aiFlags}
+        </p>
       )}
-      <h3>
-        Resume checks · {checks.filter((c) => c[0]).length}/{checks.length}
-      </h3>
-      {checks.map(([ok, t]) => (
-        <div className="check" key={t}>
-          {ok ? <Check color="#169676" /> : <Target color="#cc782c" />}
-          {t}
-        </div>
-      ))}
     </>
   );
 }
+function VisualCheck({ m, pdf }: { m: Measure; pdf: string }) {
+  const checks = m.checks || [];
+  const count = checks.filter((c) => c.issue).length;
+  return (
+    <details className="quality">
+      <summary>
+        Visual quality ·{" "}
+        {count ? count + " to review" : checks.length + " checks passed"}{" "}
+        <ChevronDown />
+      </summary>
+      {m.coverage?.map((v, i) => (
+        <p key={i}>
+          Page {i + 1} · {v}% of printable height
+          <progress value={v} max={100} />
+        </p>
+      ))}
+      {checks.map((c) => (
+        <div key={c.label} className="check">
+          {c.issue ? <Target color="#b65b19" /> : <Check color="#148260" />}
+          <div>
+            {c.label}
+            {c.issue && <p>{c.issue}</p>}
+          </div>
+        </div>
+      ))}
+      <p>{pdf || "Selectable text is checked when you download a PDF."}</p>
+    </details>
+  );
+}
 function App({ initial }: { initial: Doc[] }) {
+  const [proof, proofStatus] = useState<{ doc: Doc; message: string }>();
   const [m, measure] = useState<Measure>({
     pages: 1,
     lines: [],
@@ -202,7 +212,18 @@ function App({ initial }: { initial: Doc[] }) {
     undo = useRef<Doc[]>([]),
     redo = useRef<Doc[]>([]);
   const d = docs.find((x) => x.id === id)!;
-  const master = docs.find((x) => x.master);
+  const master = docs.find((x) => x.id === d?.masterId);
+  const [seed, seedJob] = useState<Job>();
+  const [selectedMaster, pick] = useState("");
+  const importMaster = useRef(false);
+  function startBuilder(job?: Job, source = "") {
+    seedJob(job);
+    pick(source);
+    select("");
+    go(2);
+    window.scrollTo(0, 0);
+  }
+
   const put = (x: Doc) => {
     x = { ...x, modified: Date.now() };
     update((prev) => [x, ...prev.filter((y) => y.id !== x.id)]);
@@ -262,19 +283,100 @@ function App({ initial }: { initial: Doc[] }) {
       const { parse } = await import("./import");
       const { d, upload } = await parse(f);
       await api("upload", upload);
-      create(d);
+      create(importMaster.current ? { ...d, master: true, length: "Auto" } : d);
+      importMaster.current = false;
       if (upload.ext !== "json")
         alert(
           "Text imported. Review the contact details, section breaks and job entries before exporting.",
         );
     });
+  const markApplied = async () => {
+    if (m.overflow || (d.masterId && m.pages !== 1)) {
+      alert(
+        "Fit your final copy onto one page before recording the application.",
+      );
+      return;
+    }
+    const company =
+      d.company.trim() || prompt("Company you applied to")?.trim();
+    if (!company) return;
+    const role =
+      d.target.trim() || d.role.trim() || prompt("Job title")?.trim();
+    if (!role) return;
+    await run("Recording application…", async () => {
+      await queue.current;
+      const jobs: Job[] = await (await api("applications")).json();
+      const similar = jobs.find(
+        (j) =>
+          j.company.trim().toLowerCase() === company.toLowerCase() &&
+          j.role.trim().toLowerCase() === role.toLowerCase(),
+      );
+      const exact = jobs.find(
+        (j) =>
+          j.resume === d.id ||
+          j.id === d.applicationId ||
+          j.submitted?.id === d.id,
+      );
+      let linked = exact;
+      if (
+        !linked &&
+        similar &&
+        confirm(
+          "An application for " +
+            company +
+            " · " +
+            role +
+            " already exists. Use the existing tracker entry?",
+        )
+      )
+        linked = similar;
+      if (linked?.submitted && linked.submitted.id !== d.id) {
+        if (
+          !confirm(
+            "Another resume is already recorded for this application. Keep it and create a separate application?",
+          )
+        )
+          return;
+        linked = undefined;
+      }
+      const final = {
+        ...d,
+        company,
+        target: role,
+        applicationId:
+          linked?.id ||
+          (jobs.some((j) => j.id === d.id) ? crypto.randomUUID() : d.id),
+      };
+      const job = applicationFor(final, jobs);
+      if (job !== linked) await api("applications/save", job);
+      put(final);
+      await queue.current;
+      select("");
+      go(3);
+      search("");
+      window.scrollTo(0, 0);
+    });
+  };
   const ready = () => {
+    if (!d.master && d.masterId && m.pages !== 1) {
+      alert(
+        "Your edits now span more than one page. Shorten a bullet or remove an optional entry to download a one-page resume.",
+      );
+      return false;
+    }
+
     const notes = audit(d, m).warnings;
+    if (d.review?.reviewError) notes.unshift(d.review.reviewError);
+    notes.push(...(m.checks || []).map((c) => c.issue).filter(Boolean));
     if (d.review?.aiStale)
       notes.unshift(
         "The AI review predates your edits. Recheck the career story.",
       );
     else if (d.review?.aiFlags) notes.unshift(d.review.aiFlags);
+    if (d.master && m.pages > 2) {
+      alert("Shorten your master to two pages before exporting.");
+      return false;
+    }
     if (m.overflow) {
       alert(
         "Content may be clipped. Shorten the oversized entry before export.",
@@ -302,7 +404,7 @@ function App({ initial }: { initial: Doc[] }) {
     if (ready())
       await run("Creating Word document…", async () => {
         const { word } = await import("./word");
-        download(await word(d), filename(d) + ".docx");
+        download(await word(d, m.fit), filename(d) + ".docx");
       });
   };
   const exportPdf = () =>
@@ -310,7 +412,17 @@ function App({ initial }: { initial: Doc[] }) {
     run("Preparing PDF…", async () => {
       await queue.current;
       try {
-        download(await (await api("pdf", { id })).blob(), filename(d) + ".pdf");
+        const file = await (await api("pdf", { id })).blob();
+        const issue = await verifyPDF(file, d, m.pages).catch(
+          () => "PDF text check unavailable. Review the file manually.",
+        );
+        proofStatus({
+          doc: d,
+          message:
+            issue || "PDF verified · page count and selectable text match.",
+        });
+        if (issue && !confirm(issue + " Download anyway?")) return;
+        download(file, filename(d) + ".pdf");
       } catch {
         wait("");
         setTimeout(() => {
@@ -340,7 +452,7 @@ function App({ initial }: { initial: Doc[] }) {
   );
   const gallery = (
     <div className="grid">
-      {samples.slice(0, tab === 0 ? 3 : 6).map((x, i) => (
+      {samples.slice(0, tab === 0 ? 3 : samples.length).map((x, i) => (
         <button key={i} className="card" onClick={() => create(fresh(x.theme))}>
           <div className="thumb">
             <Paper mini d={x} />
@@ -364,7 +476,7 @@ function App({ initial }: { initial: Doc[] }) {
             {[
               "My resumes",
               "Templates",
-              "Job match",
+              "Resume Builder",
               "Applications",
               "Job analyzer",
             ].map((t, i) => (
@@ -372,7 +484,8 @@ function App({ initial }: { initial: Doc[] }) {
                 key={t}
                 className={tab === i ? "active" : ""}
                 onClick={() => {
-                  go(i);
+                  if (i === 2) startBuilder();
+                  else go(i);
                   search("");
                 }}
               >
@@ -406,11 +519,23 @@ function App({ initial }: { initial: Doc[] }) {
                 e.target.value = "";
               }}
             />
-            {tab >= 3 ? (
+            {tab === 2 ? (
+              <Builder
+                docs={docs}
+                initial={selectedMaster}
+                seed={seed}
+                create={(x) => create(x)}
+                open={(x) => open(x)}
+                upload={() => {
+                  importMaster.current = true;
+                  file.current?.click();
+                }}
+              />
+            ) : tab >= 3 ? (
               <Tracker
                 key={tab}
                 docs={docs}
-                create={create}
+                build={(job, source) => startBuilder(job, source)}
                 analyzer={tab === 4}
                 back={() => go(3)}
               />
@@ -421,55 +546,40 @@ function App({ initial }: { initial: Doc[] }) {
                     <Art />
                     <div>
                       <h1>Build your next resume.</h1>
-                      <p>Your ATS layout and writing guidelines are ready.</p>
+                      <p>
+                        Choose a master, paste a job description and build a
+                        one-page resume.
+                      </p>
                       <div className="row">
                         <button
                           className="primary"
-                          onClick={() => create(fresh())}
+                          onClick={() => startBuilder()}
                         >
-                          <Plus />
-                          New resume
+                          <Sparkles />
+                          Start Resume Builder
                         </button>
-                        <button onClick={() => file.current?.click()}>
+                        <button
+                          onClick={() => {
+                            importMaster.current = false;
+                            file.current?.click();
+                          }}
+                        >
                           <Upload />
                           Import resume
                         </button>
                       </div>
                     </div>
-                    {master && (
-                      <button
-                        className="link"
-                        onClick={() =>
-                          create(
-                            {
-                              ...structuredClone(master),
-                              ...{
-                                id: crypto.randomUUID(),
-                                master: false,
-                                job: "",
-                                target: "",
-                                company: "",
-                                review: {},
-                                title: "Targeted resume",
-                                theme: 5,
-                                educationDates: false,
-                              },
-                            },
-                            2,
-                          )
-                        }
-                      >
-                        Tailor a copy of {master.title} →
-                      </button>
-                    )}
+                    <button className="link" onClick={() => create(fresh())}>
+                      <Plus />
+                      Start blank
+                    </button>
                   </section>
                 ) : (
                   <>
-                    <h1>{tab === 1 ? "Templates" : "Job match"}</h1>
+                    <h1>Templates</h1>
                     <p>
-                      {tab === 1
-                        ? "Choose a style to start a blank resume. You can change it anytime."
-                        : "Choose a resume to compare with a job description."}
+                      Choose a style to start a blank resume. You can change it
+                      anytime.
                     </p>
                   </>
                 )}
@@ -491,15 +601,13 @@ function App({ initial }: { initial: Doc[] }) {
                     <div className="grid">
                       {list.map((x) => (
                         <div className="card" key={x.id}>
-                          <button
-                            className="thumb"
-                            onClick={() => open(x, tab === 2 ? 2 : 0)}
-                          >
+                          <button className="thumb" onClick={() => open(x)}>
                             <Paper mini d={x} />
                           </button>
                           <footer>
-                            <button onClick={() => open(x, tab === 2 ? 2 : 0)}>
+                            <button onClick={() => open(x)}>
                               <div className="truncate">
+                                {x.master ? "Master · " : ""}
                                 {x.title || "Untitled"}
                                 <p>
                                   {new Date(x.modified).toLocaleDateString()} ·{" "}
@@ -514,6 +622,7 @@ function App({ initial }: { initial: Doc[] }) {
                                   ...x,
                                   id: crypto.randomUUID(),
                                   master: false,
+                                  applicationId: "",
                                   title: x.title + " copy",
                                 })
                               }
@@ -530,15 +639,6 @@ function App({ initial }: { initial: Doc[] }) {
                     {!list.length && <p>No matching resumes.</p>}
                   </>
                 )}
-                {tab === 2 && !docs.length && (
-                  <button
-                    className="primary"
-                    onClick={() => file.current?.click()}
-                  >
-                    <Upload />
-                    Import resume
-                  </button>
-                )}
                 {tab === 0 && (
                   <div className="bar">
                     <h2>Start with a template</h2>
@@ -547,7 +647,7 @@ function App({ initial }: { initial: Doc[] }) {
                     </button>
                   </div>
                 )}
-                {tab !== 2 && gallery}
+                {gallery}
               </>
             )}
           </main>
@@ -605,6 +705,12 @@ function App({ initial }: { initial: Doc[] }) {
             >
               <FileJson />
             </button>
+            {!d.master && (
+              <button className="applyJob" onClick={markApplied}>
+                <Check />
+                Job applied
+              </button>
+            )}
             <button className="primary" onClick={exportPdf}>
               <Download />
               Download PDF
@@ -613,7 +719,7 @@ function App({ initial }: { initial: Doc[] }) {
           <div className={"editor panel" + panel}>
             <div className="controls">
               <div className="tabs">
-                {["Content", "Design", "Job match", "Preview"].map((t, i) => (
+                {["Content", "Design", "Review", "Preview"].map((t, i) => (
                   <button
                     key={t}
                     onClick={() => show(i)}
@@ -625,28 +731,68 @@ function App({ initial }: { initial: Doc[] }) {
                 ))}
               </div>
               <div className="form" key={panel}>
+                {panel !== 3 && (
+                  <VisualCheck
+                    m={m}
+                    pdf={proof?.doc === d ? proof.message : ""}
+                  />
+                )}
                 {panel === 0 ? (
                   <>
                     <div className="guide">
                       <b>
-                        {d.theme === 5 ? "Monisha · ATS" : themes[d.theme]} ·{" "}
-                        {m.pages} {m.pages === 1 ? "page" : "pages"}
+                        {themes[d.theme]} · {m.pages}{" "}
+                        {m.pages === 1 ? "page" : "pages"}
                       </b>
                       <p>
-                        Use verified facts only. Review the application in Job
-                        match before exporting.
+                        {d.master
+                          ? "Master resume · up to two pages. Build a separate copy for each job."
+                          : d.masterId
+                            ? "One-page application · " +
+                              (master?.title || "Saved source")
+                            : "Edit freely or save this as a reusable master."}
                       </p>
                       <label>
                         <input
                           type="checkbox"
                           checked={!!d.master}
-                          disabled={!!master && master.id !== d.id}
-                          onChange={(e) => change({ master: e.target.checked })}
+                          onChange={(e) =>
+                            change({
+                              master: e.target.checked,
+                              length: "Auto",
+                              masterId: "",
+                              applicationId: "",
+                            })
+                          }
                         />
-                        Use as my master resume
+                        Save as a master resume
                       </label>
+                      {d.master && (
+                        <button
+                          className="primary"
+                          onClick={() => startBuilder(undefined, d.id)}
+                        >
+                          Build from this master
+                        </button>
+                      )}
+                      {d.review?.reviewError && (
+                        <p className="warn">{d.review.reviewError}</p>
+                      )}
+                      {d.review?.aiFlags && !d.review.aiStale && (
+                        <button className="link" onClick={() => show(2)}>
+                          Review flagged claims →
+                        </button>
+                      )}
+                      {d.review?.omitted && (
+                        <details>
+                          <summary>Left out to fit one page</summary>
+                          <p style={{ whiteSpace: "pre-line" }}>
+                            {d.review.omitted}
+                          </p>
+                        </details>
+                      )}
                       <button className="link" onClick={exportWord}>
-                        Download editable Word · ATS format
+                        Download editable Word
                       </button>
                     </div>
                     <details open>
@@ -743,7 +889,7 @@ function App({ initial }: { initial: Doc[] }) {
                         {/summary/i.test(s.label) && (
                           <p>
                             40–65 words. Lead with your specialty and evidence
-                            of impact. Each line becomes a bullet.
+                            of impact. The summary prints as one paragraph.
                           </p>
                         )}
                         {/skills/i.test(s.label) && (
@@ -770,18 +916,15 @@ function App({ initial }: { initial: Doc[] }) {
                                   "org",
                                   "location",
                                   "dates",
-                                  "previous",
                                   "url",
                                 ] as const
                               )
                                 .filter((k) =>
-                                  k === "previous"
-                                    ? /experience/i.test(s.label) && j === 0
-                                    : k === "url"
-                                      ? /projects|certifications/i.test(s.label)
-                                      : k === "location"
-                                        ? !/projects/i.test(s.label)
-                                        : true,
+                                  k === "url"
+                                    ? /projects|certifications/i.test(s.label)
+                                    : k === "location"
+                                      ? !/projects/i.test(s.label)
+                                      : true,
                                 )
                                 .map((k) => (
                                   <label key={k}>
@@ -795,8 +938,6 @@ function App({ initial }: { initial: Doc[] }) {
                                           : "Organization",
                                         location: "Location",
                                         dates: "Dates · MMM YYYY – Present",
-                                        previous:
-                                          "Earlier OLG role and dates · include co-op",
                                         url: "Project or credential URL",
                                       }[k]
                                     }
@@ -827,6 +968,33 @@ function App({ initial }: { initial: Doc[] }) {
                                 )
                               }
                             />
+                            {/experience|employment/i.test(s.label) &&
+                              !d.master &&
+                              metricCount(x.text) > 1 && (
+                                <p role="alert">
+                                  Multiple possible metrics detected. Keep only
+                                  the strongest verified result for this
+                                  employer.
+                                </p>
+                              )}
+                            {/experience|employment/i.test(s.label) && (
+                              <Correction
+                                key={x.org + j}
+                                item={x}
+                                apply={(text, extra) => {
+                                  const sections = structuredClone(d.sections);
+                                  sections[i].items[j].text = text;
+                                  change({
+                                    sections,
+                                    verified: extra
+                                      ? [d.verified, x.org + " — " + extra]
+                                          .filter(Boolean)
+                                          .join("\n")
+                                      : d.verified,
+                                  });
+                                }}
+                              />
+                            )}
                             <div className="row">
                               {j > 0 && (
                                 <button
@@ -892,10 +1060,11 @@ function App({ initial }: { initial: Doc[] }) {
                         ))}
                       </select>
                     </label>
-                    {d.theme === 5 ? (
+                    {d.theme >= 5 ? (
                       <div className="guide">
-                        Letter · Arial · 10.5 pt body · 0.65 inch margins. Fixed
-                        typography keeps every application consistent.
+                        Letter · Arial · {m.fit === 3 ? 10 : 10.5} pt body ·{" "}
+                        {m.fit ? 0.5 : 0.65} inch margins. Adaptive typography
+                        keeps every application consistent.
                       </div>
                     ) : (
                       <>
@@ -936,13 +1105,7 @@ function App({ initial }: { initial: Doc[] }) {
                     )}{" "}
                   </>
                 ) : panel === 2 ? (
-                  <Match
-                    create={create}
-                    master={master}
-                    d={d}
-                    set={change}
-                    m={m}
-                  />
+                  <ReviewPanel master={master} d={d} set={change} m={m} />
                 ) : null}
               </div>
             </div>

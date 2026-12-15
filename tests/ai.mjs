@@ -88,3 +88,80 @@ await assert.rejects(
   /rubric/,
 );
 console.log("Simulated draft, source checks and final review passed");
+const invalid = { ...first, summary: [{ text: "Unsupported", sources: [] }] };
+let step = 0;
+const recovered = await processAI("draft", data, async (schema) => {
+  assert(!schema.safeParse(invalid).success);
+  assert(
+    !schema.safeParse({ ...first, olg: [line("Wrong", "cognizant.2")] })
+      .success,
+  );
+  return ++step === 1 ? first : invalid;
+});
+assert.deepEqual(recovered.summary, first.summary);
+assert.match(recovered.questions[0], /summary line 1/);
+await assert.rejects(
+  processAI("draft", data, async () => invalid),
+  /summary line 1/,
+);
+await assert.rejects(
+  processAI("draft", data, async () => ({
+    ...first,
+    summary: [line("One\nTwo", "olg.2")],
+  })),
+  /single nonempty line/,
+);
+const edit = {
+  employer: "OLG",
+  title: "Developer",
+  bullets: "Built services.",
+  instruction: "Add testing.",
+  additional: "Tested 3 APIs.",
+};
+const editResult = await processAI(
+  "experience",
+  edit,
+  async (_, task, payload) => {
+    assert.equal(payload.employer, "OLG");
+    assert(!JSON.stringify(payload).includes("Cognizant"));
+    return { bullets: [{ text: "Tested 3 APIs.", sources: ["2"] }] };
+  },
+);
+assert.equal(editResult.text, "Tested 3 APIs.");
+await assert.rejects(
+  processAI("experience", edit, async () => ({
+    bullets: [{ text: "Tested 10 APIs.", sources: ["2"] }],
+  })),
+  /supporting evidence/,
+);
+import { metricCount } from "../src/metrics.ts";
+assert.equal(
+  metricCount("Built Java 17 services and cut latency from 200ms to 100ms."),
+  1,
+);
+assert.equal(metricCount("Built 3 APIs and reduced costs by 20%."), 2);
+const quantified = {
+  ...data,
+  sources: data.sources.map((s) => ({ ...s, text: s.text + " 20% 3 APIs" })),
+};
+const allowed = {
+  ...first,
+  olg: [line("Cut latency by 20%.", "olg.2")],
+  cognizant: [line("Tested 3 APIs.", "cognizant.2")],
+};
+await processAI("draft", quantified, async () => allowed);
+await assert.rejects(
+  processAI("draft", quantified, async () => ({
+    ...allowed,
+    olg: [...allowed.olg, line("Built 3 APIs.", "olg.2")],
+  })),
+  /OLG has multiple metrics/,
+);
+await assert.rejects(
+  processAI("experience", edit, async () => ({
+    bullets: [{ text: "Tested 3 APIs and 2 services.", sources: ["2"] }],
+  })),
+  /multiple metrics/,
+);
+assert.equal(metricCount("Engineered two enterprise AML applications."),1)
+await assert.rejects(processAI('draft',{...data,length:'1'},async()=>first),/Summary has/)

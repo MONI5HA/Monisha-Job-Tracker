@@ -26,11 +26,8 @@ export function check(d: Doc) {
     !/cognizant/i.test(j[1].org)
   )
     return "Use separate entries for OLG and Cognizant, in that order.";
-  if (
-    j.some((x) => !x.title.trim() || !x.dates.trim() || !x.text.trim()) ||
-    !j[0].previous?.trim()
-  )
-    return "Enter both official titles, dates and achievements, plus the OLG co-op title and dates.";
+  if (j.some((x) => !x.title.trim() || !x.dates.trim() || !x.text.trim()))
+    return "Enter official titles, dates and achievements for both employers in Content → Work Experience.";
   return "";
 }
 export function evidence(source: Doc, d: Doc) {
@@ -41,10 +38,7 @@ export function evidence(source: Doc, d: Doc) {
     );
   }
   jobs(source).forEach((x, i) => {
-    append(
-      key(i),
-      [x.title, x.org, x.dates, x.previous].join(" | ") + "\n" + x.text,
-    );
+    append(key(i), [x.title, x.org, x.dates].join(" | ") + "\n" + x.text);
   });
   source.sections.forEach((s, i) => {
     if (!work.test(s.label))
@@ -87,8 +81,11 @@ export function input(d: Doc, source: Doc, m: Measure) {
     },
     sections: d.sections.map((s) => ({
       label: s.label,
-      items: s.items.map(({ url, ...x }) => ({
-        ...x,
+      items: s.items.map((x) => ({
+        title: x.title,
+        org: x.org,
+        text: x.text,
+        location: x.location,
         dates: /education/i.test(s.label) && !d.educationDates ? "" : x.dates,
       })),
     })),
@@ -136,7 +133,7 @@ export function applyDraft(d: Doc, out: Draft) {
   return {
     ...copy,
     id: crypto.randomUUID(),
-    theme: 5,
+    theme: d.theme >= 5 ? d.theme : 6,
     master: false,
     title: [d.company, d.target, "Tailored"].filter(Boolean).join(" · "),
     review: {} as Record<string, string>,

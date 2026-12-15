@@ -599,7 +599,7 @@ em {
   box-shadow: none;
   break-after: page;
 }
-.print .frame:last-child {
+.print .frame:last-of-type {
   break-after: auto;
 }
 @page {
@@ -778,7 +778,7 @@ em {
     height: 1056px !important;
     break-after: page;
   }
-  .frame:last-child {
+  .frame:last-of-type {
     break-after: auto;
   }
   .sheet {
@@ -964,7 +964,7 @@ em {
 }
 .logo > span {
   font-size: 21px;
-  letter-spacing: -.7px;
+  letter-spacing: -0.7px;
   line-height: 1.08;
   white-space: nowrap;
 }
@@ -976,6 +976,160 @@ em {
   color: #625c79;
 }
 @media (max-width: 780px) {
-  .logo > span {font-size: 16px}
-  .logo > span > span {font-size: 12px}
+  .logo > span {
+    font-size: 16px;
+  }
+  .logo > span > span {
+    font-size: 12px;
+  }
+}
+.t5 .sheet:is([data-fit="1"], [data-fit="2"], [data-fit="3"]) {
+  padding: 0.5in;
+}
+.t5 .sheet:is([data-fit="2"], [data-fit="3"]) {
+  line-height: 1.02;
+}
+.t5 .sheet:is([data-fit="2"], [data-fit="3"]) h3 {
+  padding-top: 8pt;
+}
+.t5 .sheet[data-fit="3"] {
+  font-size: 10pt;
+  line-height: 1;
+}
+
+.sheet .position.credential {
+  font-size: 10pt;
+  color: #374151;
+}
+.sheet .position.credential b {
+  font-size: 10.5pt;
+  color: #111;
+}
+.sheet .position.credential span {
+  font-size: 10pt;
+}
+/* Letter templates use the same content flow in print and preview. */
+.signature.t5 {
+  color: #171717;
+  --heading: #19365a;
+  --name: #14213d;
+  --muted: #475569;
+  --rule: #cbd5e1;
+  --link: #1d4ed8;
+}
+.signature.t7 {
+  --heading: #111;
+  --name: #000;
+  --muted: #343434;
+  --rule: #aaa;
+  --link: #151515;
+  color: #101010;
+}
+.signature.t8 {
+  --heading: #334155;
+  --name: #1e293b;
+  --muted: #526478;
+  --rule: #b7c6d6;
+  --link: #285970;
+  color: #263342;
+}
+.signature .sheet header strong {
+  font-size: 23pt;
+  color: var(--name);
+  letter-spacing: -0.45px;
+  line-height: 1.05;
+}
+.signature .sheet header .role {
+  font-size: 13pt;
+  color: var(--heading);
+  margin: 2px 0 4px;
+  font-weight: 500;
+}
+.signature .sheet header small {
+  color: var(--muted);
+}
+.signature .sheet a {
+  color: var(--link);
+  text-decoration-thickness: 0.6px;
+  text-underline-offset: 1px;
+}
+.signature .sheet h3 {
+  color: var(--heading);
+  letter-spacing: 0.6px;
+  position: relative;
+  padding: 9pt 0 4pt;
+  line-height: 1.08;
+}
+.signature .sheet h3:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 2pt;
+  height: 1px;
+  background: var(--rule);
+}
+.signature .sheet .position span {
+  color: var(--muted);
+  font-size: 10pt;
+}
+.signature .sheet .position b + b {
+  font-size: 10.5pt;
+}
+.signature .sheet .position.credential {
+  color: var(--muted);
+}
+.signature .sheet .position.credential b {
+  color: var(--name);
+}
+.signature .sheet .bullet {
+  padding-left: 18px;
+}
+.signature .sheet .bullet:before {
+  color: var(--heading);
+  margin-left: -16px;
+}
+.signature .sheet .bullet b {
+  color: var(--name);
+}
+.signature.t7 .sheet h3 {
+  letter-spacing: 0.25px;
+  padding-bottom: 3pt;
+}
+.signature.t7 .sheet h3:after {
+  display: none;
+}
+.signature.t7 .sheet header strong {
+  letter-spacing: 0;
+}
+.signature.t8 .sheet header {
+  text-align: left;
+}
+.signature.t8 .sheet h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 1px;
+  padding-bottom: 3pt;
+}
+.signature.t8 .sheet h3:after {
+  position: static;
+  flex: 1;
+}
+.signature .sheet:is([data-fit="2"], [data-fit="3"]) h3 {
+  padding-top: 8pt;
+}
+.quality {
+  background: white;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.quality summary {
+  font-size: 14px;
+  color: #5138b2;
+}
+.quality .check {
+  align-items: flex-start;
+}
+.quality p {
+  font-size: 12px;
+  margin: 5px 0 12px;
 }

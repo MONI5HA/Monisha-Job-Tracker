@@ -17,16 +17,19 @@ import { Analysis } from "./Analysis";
 import "./tracker.css";
 export function Tracker({
   docs,
-  create,
+  build,
   analyzer,
   back,
 }: {
   docs: Doc[];
-  create: (x: Doc, p: number) => void;
+  build: (job: Job, source: string) => void;
   analyzer: boolean;
   back: () => void;
 }) {
-  const master = docs.find((d) => d.master);
+  const master =
+    docs.filter((d) => d.master).length === 1
+      ? docs.find((d) => d.master)
+      : undefined;
   const [jobs, setJobs] = useState<Job[]>([]),
     [loaded, load] = useState(false),
     [error, fail] = useState(""),
@@ -501,46 +504,15 @@ export function Tracker({
                   </select>
                 </label>
                 <p>
-                  Choose the final tailored resume here before marking the job
-                  Applied. Start from{" "}
-                  {d ? "a separate copy of this resume" : "a blank resume"} with
-                  the posting attached. Your original stays unchanged.
+                  Choose a master in Resume Builder. Job applied will update
+                  this tracker entry.
                 </p>
                 <button
                   className="primary"
                   disabled={!j.description.trim()}
-                  onClick={() => {
-                    const copy = {
-                      ...(d ? structuredClone(d) : fresh()),
-                      id: crypto.randomUUID(),
-                      master: false,
-                      company: j.company,
-                      target: j.role,
-                      job: j.description,
-                      market: j.location || "Canada",
-                      title:
-                        [j.company, j.role].filter(Boolean).join(" · ") ||
-                        "Application resume",
-                      review: {},
-                    };
-                    update({
-                      resume: copy.id,
-                      status: j.status === "Saved" ? "Preparing" : j.status,
-                      history:
-                        j.status === "Saved"
-                          ? [
-                              ...j.history,
-                              {
-                                date: new Date().toLocaleDateString(),
-                                status: "Preparing",
-                              },
-                            ]
-                          : j.history,
-                    });
-                    create(copy, 2);
-                  }}
+                  onClick={() => build(j, d?.master ? d.id : "")}
                 >
-                  {d ? "Prepare a copy" : "Create resume"}
+                  Start Resume Builder
                   <ArrowRight />
                 </button>
               </div>

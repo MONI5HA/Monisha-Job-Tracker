@@ -4,7 +4,7 @@ import { word } from "../src/word";
 import JSZip from "jszip";
 import assert from "node:assert/strict";
 const d = fresh();
-assert.equal(d.theme, 5);
+assert.equal(d.theme, 6);
 assert.deepEqual(blocks(d), []);
 Object.assign(d, {
   name: "Sample Candidate",
@@ -22,7 +22,6 @@ Object.assign(d.sections[2].items[0], {
   org: "Example",
   title: "Engineer",
   dates: "Jan 2024 - Present",
-  previous: "Co-op | Jan 2023 – Dec 2023",
   text: "Built software.\nTested software.",
 });
 Object.assign(d.sections[4].items[0], {
@@ -37,7 +36,6 @@ const xml = await zip.file("word/document.xml")!.async("string");
 assert(
   !xml.includes("PRIVATE") &&
     !xml.includes("HIDDEN") &&
-    xml.includes("Co-op") &&
     xml.includes("Jan 2024 – Present") &&
     !xml.includes("CERTIFICATIONS"),
 );
@@ -71,10 +69,6 @@ const candidate = applyDraft(d, {
 });
 assert.equal(JSON.stringify(d), before);
 assert(!candidate.master && candidate.id !== d.id);
-assert.equal(
-  candidate.sections[2].items[0].previous,
-  d.sections[2].items[0].previous,
-);
 assert.equal(candidate.sections[2].items[1].title, "Developer");
 import {
   blank,
@@ -104,3 +98,59 @@ assert.notEqual(
 );
 assert.equal(moveJob(applied, "Interview", d).history.length, 2);
 assert(due({ ...applied, follow: "2020-01-01" }));
+
+const paragraph = fresh();
+paragraph.sections[0].items[0].text = "• First statement.\n- Second statement.";
+paragraph.sections[0].items.push({
+  ...paragraph.sections[0].items[0],
+  text: "Third statement.",
+});
+const summary = blocks(paragraph);
+assert.deepEqual(
+  summary.map((b) => b.type),
+  ["heading", "para"],
+);
+assert.equal(
+  summary[1].runs.map((r) => r.text).join(""),
+  "First statement. Second statement. Third statement.",
+);
+import { applicationFor } from "../src/jobs";
+import { onePage } from "../src/fit";
+const pending = {
+  ...job,
+  status: "Preparing",
+  applied: "2026-01-01",
+  notes: "retain",
+};
+const submission = applicationFor({ ...d, applicationId: pending.id }, [
+  pending,
+]);
+assert.equal(submission.status, "Applied");
+assert.equal(submission.notes, "retain");
+assert.equal(
+  applicationFor({ ...d, role: "Edited", applicationId: pending.id }, [
+    submission,
+  ]),
+  submission,
+);
+const originalMaster = JSON.stringify(d);
+let attempts = 0;
+const fitted = await onePage(
+  { ...d, masterId: d.id },
+  {
+    positioning: "",
+    summary: [],
+    skills: [],
+    projects: [],
+    questions: [],
+    olg: [],
+    cognizant: Array.from({ length: 4 }, (_, i) => ({
+      text: String(i),
+      sources: ["cognizant.2"],
+    })),
+  },
+  async () => ({ pages: attempts++ ? 1 : 2, lines: [], overflow: false }),
+);
+assert.deepEqual(fitted.omitted, ["3"]);
+assert.equal(fitted.doc.masterId, d.id);
+assert.equal(JSON.stringify(d), originalMaster);

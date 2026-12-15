@@ -5,6 +5,9 @@ export const themes = [
   "Classic",
   "Column",
   "Monisha · ATS",
+  "Executive Navy",
+  "Minimal Black",
+  "Modern Slate",
 ];
 export const colors = [
   "#245c57",
@@ -13,6 +16,9 @@ export const colors = [
   "#22232b",
   "#5546a6",
   "#111111",
+  "#19365A",
+  "#111111",
+  "#334155",
 ];
 export const fields = {
   name: "Full name",
@@ -30,19 +36,18 @@ export const entry = () => ({
   dates: "",
   text: "",
   location: "",
-  previous: "",
   url: "",
 });
 export const section = (label: string) => ({ label, items: [entry()] });
-export const fresh = (theme = 5) => ({
+export const fresh = (theme = 6) => ({
   id: crypto.randomUUID() as string,
   title: "Untitled resume",
   modified: Date.now(),
   theme,
   color: colors[theme],
   size: 14,
-  gap: theme === 5 ? 12 : 16,
-  font: theme === 5 ? "Arial" : "Default",
+  gap: theme >= 5 ? 12 : 16,
+  font: theme >= 5 ? "Arial" : "Default",
   job: "",
   name: "",
   role: "",
@@ -59,6 +64,8 @@ export const fresh = (theme = 5) => ({
   length: "Auto",
   educationDates: false,
   master: false,
+  masterId: "",
+  applicationId: "",
   review: {} as Record<string, string>,
   sections: [
     "Professional Summary",
@@ -83,8 +90,11 @@ export function demo(i: number): Doc {
     "Lucas Chen",
     "Maya Brooks",
     "Sam Taylor",
+    "Sam Taylor",
+    "Jamie Parker",
+    "Alex Rivera",
   ][i];
-  const dev = i === 1 || i === 3 || i === 5;
+  const dev = i === 1 || i === 3 || i >= 5;
   const role = dev
     ? "Software Engineer"
     : i === 2

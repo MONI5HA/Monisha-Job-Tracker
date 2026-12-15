@@ -1,3 +1,4 @@
+import { inspectLayout } from "./visual";
 import { blocks } from "./layout";
 import React, { useState, useLayoutEffect, useRef } from "react";
 import { type Doc } from "./model";
@@ -11,6 +12,7 @@ export function Paper({
   mini?: boolean;
   zoom?: number;
   onMeasure?: (x: {
+    fit?: number;
     pages: number;
     lines: number[];
     overflow: boolean;
@@ -18,8 +20,9 @@ export function Paper({
 }) {
   const box = useRef<HTMLDivElement>(null),
     measure = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.5),
+  const [scale, setScale] = useState(1),
     [pages, setPages] = useState<number[][]>([]);
+  const [fit, setFit] = useState(0);
   const nodes: React.ReactElement[] = [];
   const all = blocks(d);
   const rows = all.map((b, i) => {
@@ -38,7 +41,11 @@ export function Paper({
     if (b.type === "name") return <strong key={i}>{content}</strong>;
     if (b.type === "contact") return <small key={i}>{content}</small>;
     return (
-      <div key={i} className={b.type} data-exp={b.experience || undefined}>
+      <div
+        key={i}
+        className={b.credential ? "position credential" : b.type}
+        data-exp={b.experience || undefined}
+      >
         {b.date && <span>{b.date}</span>}
         {content}
       </div>
@@ -61,11 +68,27 @@ export function Paper({
     const els = Array.from(measure.current!.children) as HTMLElement[];
     const groups: number[][] = [[]];
     let h = 0;
-    const limit = d.theme === 5 ? 930 : 942;
+    let limit = d.theme >= 5 ? 930 : 942;
     const heightOf = (el: HTMLElement) =>
       el.getBoundingClientRect().height +
       parseFloat(getComputedStyle(el).marginTop);
 
+    let chosen = 0;
+    const probe = measure.current!;
+    probe.dataset.fit = "0";
+    const total = () => els.reduce((sum, e) => sum + heightOf(e), 0);
+    if (d.theme >= 5 && d.length !== "2" && total() > limit) {
+      for (const level of [1, 2, 3]) {
+        probe.dataset.fit = String(level);
+        if (total() <= 958) {
+          chosen = level;
+          limit = 958;
+          break;
+        }
+      }
+    }
+    probe.dataset.fit = String(chosen);
+    setFit(chosen);
     els.forEach((el, i) => {
       const height = heightOf(el);
       let need = height,
@@ -87,10 +110,9 @@ export function Paper({
     });
     setPages(groups);
     onMeasure?.({
+      fit: chosen,
       pages: groups.length,
-      overflow: els.some(
-        (e) => heightOf(e) > limit || e.scrollWidth > e.clientWidth + 1,
-      ),
+      ...inspectLayout(els, groups, limit, heightOf, d),
       lines: els
         .filter((e) => e.dataset.exp)
         .map((e) => {
@@ -105,9 +127,9 @@ export function Paper({
   const style = {
     "--ink": d.color,
     "--gap": d.gap + "px",
-    fontSize: d.theme === 5 ? 14 : d.size,
+    fontSize: d.theme >= 5 ? 14 : d.size,
     fontFamily:
-      d.theme === 5
+      d.theme >= 5
         ? "Arial, sans-serif"
         : d.font === "Default"
           ? undefined
@@ -115,23 +137,31 @@ export function Paper({
   } as React.CSSProperties;
   const k = scale * zoom;
   return (
-    <div ref={box} className={"paper t" + d.theme} style={style}>
-      {!mini && (
-        <article className="sheet measure" ref={measure}>
-          {nodes.map((n, i) => React.cloneElement(n, { key: i }))}
-        </article>
-      )}
+    <div
+      ref={box}
+      className={"paper t" + d.theme + (d.theme >= 6 ? " t5 signature" : "")}
+      style={style}
+    >
       {(mini ? [nodes.map((_, i) => i)] : pages).map((p, i) => (
         <div
           className="frame"
           key={i}
           style={{ width: 816 * k, height: 1056 * k }}
         >
-          <article className="sheet" style={{ transform: "scale(" + k + ")" }}>
+          <article
+            className="sheet"
+            data-fit={fit}
+            style={{ transform: "scale(" + k + ")" }}
+          >
             {p.map((j) => React.cloneElement(nodes[j], { key: j }))}
           </article>
         </div>
       ))}
+      {!mini && (
+        <article className="sheet measure" ref={measure}>
+          {nodes.map((n, i) => React.cloneElement(n, { key: i }))}
+        </article>
+      )}
     </div>
   );
 }
