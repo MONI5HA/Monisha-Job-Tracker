@@ -1,0 +1,31 @@
+{
+  "name": "monisha-job-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env/secrets server.mjs",
+    "start": "npm run dev",
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "esbuild tests/resume.ts --bundle --platform=node --format=esm --packages=external --outfile=dist/test.mjs && node dist/test.mjs && node tests/ai.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/dm-serif-display": "^5.3.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "docx": "^9.16.2",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.91.0",
+    "mammoth": "^1.13.1",
+    "openai": "^7.74.1",
+    "pdfjs-dist": "^5.4.624",
+    "playwright-core": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

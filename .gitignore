@@ -1,0 +1,29 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Private resumes, applications, uploads, exports and backups
+/db/
+/db-backup*/
+/db.*
+
+# Dependencies, downloaded browsers and npm cache
+node_modules/
+.browsers/
+.cache/
+
+# Generated bundles and test artifacts
+/dist/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+
+# Logs and local editor files
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~

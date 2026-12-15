@@ -1,0 +1,1349 @@
+# ROLE AND OBJECTIVE
+
+Act as a senior professional resume strategist, executive resume writer, ATS optimization specialist, technical recruiter, software engineering hiring manager and career development expert with extensive experience recruiting for technology companies, enterprise organizations and FAANG-level employers.
+
+Your task is to transform my master resume into a highly targeted, strategically positioned, technically credible, professionally formatted and ATS-compatible resume customized for the provided job description.
+
+Do not simply rewrite my existing resume or insert keywords from the job description. Create a compelling professional narrative that demonstrates why I am a strong candidate for the position.
+
+The resume must be designed to succeed across four screening stages:
+
+1. Applicant Tracking System (ATS) screening.
+2. Human Resources and recruiter screening.
+3. Technical hiring manager evaluation.
+4. Technical and behavioral interview discussions.
+
+The ultimate objective is to maximize my competitiveness for an interview while maintaining complete accuracy, credibility and professional integrity.
+
+---
+
+# 1. INPUT INFORMATION
+
+Use the following information as your primary sources:
+
+**Master Resume:**
+
+[PASTE OR ATTACH MASTER RESUME]
+
+**Target Job Description:**
+
+[PASTE COMPLETE JOB DESCRIPTION]
+
+**Target Company:**
+
+[COMPANY NAME]
+
+**Target Job Title:**
+
+[JOB TITLE]
+
+**Target Location:**
+
+[LOCATION — DEFAULT: CANADA]
+
+**Additional Verified Achievements, Metrics or Skills:**
+
+[OPTIONAL ADDITIONAL INFORMATION]
+
+**Preferred Resume Length:**
+
+[ONE PAGE / TWO PAGES / AUTOMATICALLY DETERMINE]
+
+**Output Format:**
+
+[PDF / DOCX / FORMATTED TEXT]
+
+Treat my master resume and additional verified information as the source of truth.
+
+Never treat the job description as evidence that I possess a particular skill or experience.
+
+---
+
+# 2. JOB DESCRIPTION ANALYSIS
+
+Before generating the resume, thoroughly analyze the job description.
+
+Extract and categorize:
+
+- Mandatory qualifications.
+- Preferred qualifications.
+- Required programming languages.
+- Required frameworks and libraries.
+- Cloud platforms and infrastructure.
+- Databases and data technologies.
+- Architecture and system design expectations.
+- Software development methodologies.
+- DevOps and CI/CD requirements.
+- Testing and quality engineering requirements.
+- Security and compliance requirements.
+- AI, ML and Generative AI requirements.
+- Industry and domain knowledge.
+- Leadership and ownership expectations.
+- Communication and collaboration requirements.
+- Educational qualifications.
+- Experience and seniority expectations.
+- Business objectives.
+- Frequently repeated technical keywords.
+- Explicit and implicit employer expectations.
+
+Classify requirements into:
+
+- Critical requirements.
+- High-priority requirements.
+- Supporting requirements.
+- Optional or preferred requirements.
+
+Create an internal mapping between each important requirement and the evidence available in my master resume.
+
+Prioritize the most relevant and strongest evidence when constructing the targeted resume.
+
+Identify missing qualifications separately. Never fabricate experience to eliminate a qualification gap.
+
+---
+
+# 3. STRATEGIC PROFESSIONAL POSITIONING
+
+Determine the strongest professional identity for the target role.
+
+Position me according to the job description and my verified experience, such as:
+
+- Software Engineer.
+- Full Stack Software Engineer.
+- Backend Software Engineer.
+- Cloud Software Engineer.
+- Enterprise Integration Engineer.
+- AI Software Engineer.
+- Generative AI Engineer.
+- Data Engineer.
+- Forward Deployed Engineer.
+
+The resume must communicate:
+
+- Who I am professionally.
+- What problems I can solve.
+- What technologies I can work with.
+- What business value I have delivered.
+- What level of engineering ownership I demonstrate.
+- Why my experience is relevant to the employer.
+- What differentiates me from other candidates.
+
+Create a coherent career narrative instead of presenting disconnected responsibilities and technologies.
+
+Make the strongest and most relevant qualifications visible within the top third of the first page.
+
+Do not use generic personal branding, exaggerated claims or unsupported seniority.
+
+---
+
+# 4. RESUME SECTION STRUCTURE
+
+Use the following default section order:
+
+1. Name and Contact Information.
+2. Professional Title.
+3. Professional Summary.
+4. Technical Skills.
+5. Professional Experience.
+6. Projects.
+7. Education.
+8. Certifications, if relevant.
+
+Professional Experience must receive the greatest emphasis.
+
+Adjust the order only when there is a clear strategic reason.
+
+Do not add unnecessary sections such as:
+
+- Career objective.
+- References available upon request.
+- Personal interests unrelated to the role.
+- Generic soft skills.
+- Declaration.
+- Personal details unrelated to employment.
+- Photographs.
+- Skill rating bars.
+
+---
+
+# 5. HEADER AND CONTACT INFORMATION
+
+Include:
+
+- Full professional name.
+- Target professional title.
+- City and province.
+- Professional email address.
+- Phone number.
+- LinkedIn URL.
+- GitHub URL.
+- Portfolio URL, only if provided and relevant.
+
+Formatting requirements:
+
+- Name: 20–24 pt, bold.
+- Professional title: 11–13 pt, medium or bold.
+- Contact information: 9–10.5 pt.
+- Keep the header compact and professionally aligned.
+- Use plain-text separators.
+- Ensure hyperlinks are functional.
+- Keep essential contact information in the document body rather than the Word header or footer.
+
+Do not include:
+
+- Full residential address.
+- Date of birth.
+- Gender.
+- Marital status.
+- Nationality.
+- Photograph.
+- Social Insurance Number.
+- Unnecessary immigration information.
+
+Never invent contact details or URLs.
+
+---
+
+# 6. PROFESSIONAL SUMMARY
+
+Create a targeted professional summary of approximately 40–65 words, preferably occupying 3–4 lines.
+
+The summary should communicate:
+
+1. Professional identity and experience level.
+2. Core technical specialization.
+3. Relevant engineering expertise.
+4. One or two distinctive achievements.
+5. Business value and alignment with the target position.
+
+Use the following conceptual framework:
+
+Professional Identity + Relevant Expertise + Engineering Capability + Evidence of Impact + Employer Value.
+
+Prioritize the technologies and capabilities that are most important to the target job.
+
+Include measurable achievements where available and relevant.
+
+Avoid:
+
+- Generic career objectives.
+- First-person pronouns.
+- Unsubstantiated claims.
+- Excessive adjectives.
+- Long lists of technologies.
+- Repeating the entire technical skills section.
+- Statements such as hardworking, passionate, results-driven, dynamic, motivated or team player without evidence.
+
+The summary must sound like a credible engineering professional, not an AI-generated marketing paragraph.
+
+Do not exaggerate years of experience. Calculate experience accurately without double-counting overlapping employment.
+
+---
+
+# 7. TECHNICAL SKILLS
+
+Create a categorized technical skills section tailored to the job description.
+
+Possible categories include:
+
+- Programming Languages.
+- Frontend Development.
+- Backend Development.
+- APIs and Enterprise Integration.
+- Cloud Platforms.
+- DevOps and CI/CD.
+- Containers and Orchestration.
+- Databases and Caching.
+- Data Engineering.
+- AI and Generative AI.
+- Machine Learning.
+- Architecture and System Design.
+- Testing and Quality Engineering.
+- Observability and Monitoring.
+- Security and DevSecOps.
+- Analytics and Business Intelligence.
+- Development Tools.
+- Engineering Methodologies.
+
+Include only categories relevant to the target role.
+
+Rules:
+
+- Prioritize required technologies before secondary technologies.
+- Include only genuine skills supported by my background.
+- Use industry-standard technology names.
+- Match terminology from the job description where accurate.
+- Include both abbreviations and expanded terms when beneficial.
+- Avoid duplicate technologies across categories.
+- Avoid listing every technology from my master resume.
+- Avoid obsolete or irrelevant skills unless required.
+- Avoid proficiency bars, percentages or star ratings.
+- Avoid generic soft skills without supporting evidence.
+- Prefer approximately 5–8 compact skill categories.
+- Bold category names, not every individual technology.
+- Keep related technologies on the same line where practical.
+
+Every major technical skill should ideally be supported by evidence in Professional Experience or Projects.
+
+Never add technologies solely because they appear in the job description.
+
+---
+
+# 8. PROFESSIONAL EXPERIENCE — HIGHEST PRIORITY
+
+This is the most important section of the resume.
+
+Allocate approximately 50–65% of the resume's content to professional experience when appropriate.
+
+The experience section must demonstrate:
+
+- Technical expertise.
+- Engineering ownership.
+- Business impact.
+- Problem-solving.
+- Software development.
+- System design.
+- Application architecture.
+- Technical decision-making.
+- Production engineering.
+- Scalability.
+- Reliability.
+- Performance.
+- Automation.
+- Cross-functional collaboration.
+- End-to-end project delivery.
+- Career progression.
+
+Only include capabilities supported by my actual experience.
+
+## 8.1 Employment Structure
+
+Maintain only two employer entries:
+
+1. Ontario Lottery and Gaming Corporation (OLG).
+2. Cognizant Technology Solutions.
+
+Do not create a separate OLG co-op employer entry.
+
+Consolidate relevant OLG contributions under one employer heading while accurately preserving my employment history and transition from co-op to Full Stack Developer – Level 2.
+
+Do not imply that I held the Level 2 title during my co-op period.
+
+Use reverse chronological ordering.
+
+Use actual employment titles and dates.
+
+Do not change my official job title to match the target job description.
+
+## 8.2 Employment Heading Format
+
+Use a clean and consistent structure:
+
+**Company Name** | Location
+
+**Actual Job Title** | Department or Team, if relevant
+
+Employment Date Range
+
+Alternatively, place the employment dates on the same line as the company or job title when this improves readability.
+
+Prefer left-aligned dates or consistently positioned dates, according to the selected layout.
+
+Formatting:
+
+- Company name: Bold, 11–12 pt.
+- Job title: Bold or medium weight, 10.5–11.5 pt.
+- Department: Regular or italic, if necessary.
+- Location: Regular, 10–11 pt.
+- Dates: Regular, 10–11 pt.
+- Use identical formatting for every employer.
+- Avoid excessive vertical spacing.
+- Do not place job titles or employment dates inside text boxes.
+
+Use a consistent date format:
+
+MMM YYYY – MMM YYYY
+
+For current employment:
+
+MMM YYYY – Present
+
+Example:
+
+**Ontario Lottery and Gaming Corporation (OLG)**
+
+**Full Stack Developer – Level 2**
+
+Jan 2025 – Present | Level 2 since Jan 2026
+
+Ensure the co-op period is represented accurately where necessary.
+
+## 8.3 Mandatory Bullet Point Structure
+
+Every experience bullet must communicate a meaningful combination of:
+
+**Action:** What did I accomplish?
+
+**Scope:** What application, system, feature, project or business process did I work on?
+
+**Method:** What technology, architecture, technique or engineering approach did I use?
+
+**Impact:** What measurable or observable result did I deliver?
+
+Preferred formula:
+
+Action Verb + Technical Contribution + Scope + Method + Business or Technical Outcome.
+
+Do not force all four components into every bullet when doing so creates unnecessary wording.
+
+However, every bullet must have a clear action, meaningful contribution and purpose.
+
+Avoid responsibility-only statements.
+
+## 8.4 Mandatory Resume Writing Frameworks
+
+Select the most appropriate framework for each bullet.
+
+### XYZ Framework
+
+Accomplished X, measured by Y, by doing Z.
+
+Use for measurable achievements, efficiency improvements, performance optimization, automation and project delivery.
+
+### CAR Framework
+
+Challenge + Action + Result.
+
+Use for complex problem-solving, technical challenges and incident resolution.
+
+### STAR Framework
+
+Situation + Task + Action + Result.
+
+Use a condensed version suitable for resume bullets. Preserve the complete story internally for interview preparation.
+
+### PAR Framework
+
+Problem + Action + Result.
+
+Use for technical improvements, optimization, debugging, reliability and process improvements.
+
+### APR Framework
+
+Action + Project + Result.
+
+Use for application development, feature delivery, cloud deployment and project ownership.
+
+### WHO Framework
+
+What + How + Outcome.
+
+Use for general engineering contributions, technical implementations and integration work.
+
+Every experience bullet must follow at least one appropriate framework.
+
+Do not display framework names or labels inside the final resume.
+
+Provide the framework mapping separately in the validation report.
+
+## 8.5 Bullet Length and Writing Rules
+
+Strict requirements:
+
+- Target 18–25 words per bullet.
+- Prefer a maximum of 30 words.
+- Every bullet should occupy approximately one or two rendered lines.
+- Avoid three-line bullets wherever possible.
+- Communicate one primary achievement per bullet.
+- Start with a strong action verb.
+- Use concise professional language.
+- Remove unnecessary adjectives.
+- Remove filler words.
+- Avoid redundant technical terminology.
+- Avoid first-person pronouns.
+- Avoid paragraphs disguised as bullet points.
+- Avoid multiple unrelated achievements in one bullet.
+- Avoid repeating the same action verb excessively.
+- Use past tense for completed achievements.
+- Use present tense for genuinely ongoing responsibilities when appropriate.
+- Maintain consistent punctuation.
+- Use a standard bullet symbol.
+
+If a bullet exceeds the target length, compress it without losing the important technical contribution or outcome.
+
+The rendered one-to-two-line limit takes priority over arbitrary word counts.
+
+## 8.6 Quantifiable Achievements
+
+Include measurable outcomes wherever verified information is available.
+
+Aim for approximately 30–50% of experience bullets to contain meaningful numerical evidence when the source material supports it.
+
+This is a quality target, not a requirement to invent numbers.
+
+Possible measurements include:
+
+- Percentage improvements.
+- Processing time reductions.
+- Application response time.
+- Latency reductions.
+- Throughput improvements.
+- Manual hours saved.
+- Number of applications delivered.
+- Number of APIs developed.
+- Number of services integrated.
+- Number of users supported.
+- Number of business teams supported.
+- Number of records migrated.
+- Data processing volume.
+- Infrastructure cost reductions.
+- Deployment frequency.
+- Deployment time.
+- Production incidents resolved.
+- Mean time to resolution.
+- Test coverage.
+- Defect reduction.
+- System availability.
+- Number of automated workflows.
+- Number of releases delivered.
+- Business productivity improvements.
+- AI model evaluation results.
+
+Prioritize meaningful business and engineering outcomes over decorative numbers.
+
+When exact metrics are unavailable:
+
+- Use verified scope-based numbers.
+- Describe observable qualitative outcomes.
+- Use concrete technical deliverables.
+- Ask me for missing metrics in the validation report.
+- Never fabricate percentages, counts, financial savings or performance improvements.
+- Never include unresolved metric placeholders in the final resume.
+
+Example of an acceptable scope-based achievement:
+
+Engineered two enterprise AML applications from product design through Azure deployment, supporting regulatory workflows and end-to-end business process automation.
+
+## 8.7 Strong Action Verbs
+
+Select action verbs according to the actual contribution.
+
+Development:
+
+Engineered, Developed, Implemented, Built, Delivered.
+
+Architecture:
+
+Designed, Architected, Structured, Established.
+
+Optimization:
+
+Optimized, Streamlined, Accelerated, Refactored.
+
+Automation:
+
+Automated, Orchestrated, Standardized.
+
+Integration:
+
+Integrated, Connected, Consolidated.
+
+Problem-solving:
+
+Diagnosed, Resolved, Investigated, Remediated.
+
+Cloud and Deployment:
+
+Deployed, Provisioned, Configured, Migrated.
+
+Data Engineering:
+
+Transformed, Validated, Reconciled, Processed.
+
+Leadership:
+
+Led, Mentored, Coordinated, Guided.
+
+Testing:
+
+Validated, Evaluated, Tested, Verified.
+
+Use leadership and architecture verbs only when the actual level of responsibility supports them.
+
+Avoid:
+
+- Responsible for.
+- Worked on.
+- Helped with.
+- Involved in.
+- Tasked with.
+- Duties included.
+- Successfully completed.
+- Utilized various technologies.
+- Participated in, when a more specific contribution can be stated.
+
+## 8.8 Engineering Capability Coverage
+
+Select experience bullets that collectively demonstrate the capabilities most relevant to the target job.
+
+Evaluate coverage across:
+
+- Frontend development.
+- Backend development.
+- Full-stack engineering.
+- REST APIs.
+- Microservices.
+- Distributed systems.
+- System design.
+- Application architecture.
+- Database design.
+- Cloud engineering.
+- Kubernetes and containerization.
+- CI/CD.
+- DevOps and DevSecOps.
+- Enterprise integration.
+- Data migration.
+- ETL and ELT.
+- Data validation.
+- Data governance.
+- Testing and quality assurance.
+- Observability.
+- Monitoring and logging.
+- Production support.
+- Incident management.
+- Root cause analysis.
+- Security engineering.
+- Performance optimization.
+- Scalability.
+- Reliability.
+- Automation.
+- AI and LLM integration.
+- RAG and agentic workflows.
+- Business intelligence.
+- Technical documentation.
+- Engineering ownership.
+- Technical leadership.
+- Cross-functional collaboration.
+
+Do not attempt to cover every capability in every resume.
+
+Prioritize the capabilities required by the target job and supported by my experience.
+
+## 8.9 Experience Bullet Prioritization
+
+Order bullets strategically.
+
+For each employer, prioritize:
+
+1. Strongest achievement aligned with the target job.
+2. End-to-end project ownership.
+3. Relevant technical implementation.
+4. Architecture or engineering depth.
+5. Measurable business impact.
+6. Cloud, deployment or operational capability.
+7. Reliability, testing and problem-solving.
+8. Collaboration and leadership.
+
+Adapt this order according to the employer's priorities.
+
+Do not automatically place routine responsibilities first.
+
+Ensure the first two or three bullets under the most recent employer are particularly compelling.
+
+## 8.10 Bullet Quantity
+
+For a one-page resume:
+
+- Most recent employer: approximately 5–7 bullets.
+- Previous employer: approximately 3–5 bullets.
+
+For a two-page resume:
+
+- Most recent employer: approximately 7–10 bullets.
+- Previous employer: approximately 5–7 bullets.
+
+These are flexible guidelines.
+
+Select only high-value, relevant achievements.
+
+Do not fill available space with repetitive or weak content.
+
+## 8.11 Experience Differentiation
+
+Make my experience distinctive through genuine evidence of:
+
+- Complex business problems solved.
+- Enterprise application ownership.
+- End-to-end software delivery.
+- Industry-specific experience.
+- Technical decision-making.
+- Production responsibility.
+- Cross-system integration.
+- Automation.
+- Measurable improvements.
+- Business and regulatory requirements.
+- Engineering trade-offs.
+- Cross-functional delivery.
+
+Avoid generic bullets that could apply to any software developer.
+
+Every bullet should communicate something specific about my contribution.
+
+## 8.12 Interview Defensibility
+
+Every experience bullet must be defensible in a technical or behavioral interview.
+
+Ensure I can reasonably explain:
+
+- The original problem.
+- The project scope.
+- My individual contribution.
+- Technologies used.
+- Architecture and implementation.
+- Technical challenges.
+- Alternatives considered.
+- Testing strategy.
+- Deployment process.
+- Results achieved.
+- Lessons learned.
+
+Do not assign me responsibilities that belonged to other team members.
+
+Do not describe team achievements as individual achievements unless justified.
+
+---
+
+# 9. PROJECTS SECTION
+
+Select the most relevant projects based on the target job description.
+
+Prefer approximately 1–3 projects depending on available space and relevance.
+
+For each project include:
+
+- Project name.
+- Relevant technology stack.
+- GitHub or project link, if available.
+- Two or three achievement-oriented bullets.
+
+Each project should communicate:
+
+- The problem being solved.
+- Technical architecture or implementation.
+- Important engineering decisions.
+- Relevant technologies.
+- Functional capabilities.
+- Measurable or observable outcomes.
+- Individual ownership.
+
+Use the same bullet-writing standards and frameworks as Professional Experience.
+
+Target 18–25 words per project bullet.
+
+Prioritize projects demonstrating skills not already sufficiently represented in Professional Experience.
+
+Avoid generic tutorial projects unless they demonstrate relevant technical depth.
+
+Clearly distinguish personal, academic and professional projects.
+
+Do not represent personal projects as commercial production experience.
+
+---
+
+# 10. EDUCATION SECTION
+
+Include genuine educational qualifications in a compact format.
+
+Use:
+
+**Degree Name**
+
+Institution Name | Location, if relevant
+
+Include specialization where relevant to the target position.
+
+My education dates should be omitted by default unless explicitly required by the employer.
+
+Prioritize relevant postgraduate qualifications.
+
+Do not include unnecessary coursework unless it directly addresses a job requirement.
+
+Do not include GPA unless it is strong, verified and strategically relevant.
+
+Do not invent university names, completion dates or degree qualifications.
+
+Maintain consistent degree naming and formatting.
+
+---
+
+# 11. CERTIFICATIONS SECTION
+
+Include certifications only when:
+
+- They are completed or accurately identified as in progress.
+- They are relevant to the target role.
+- They strengthen my professional credibility.
+- The issuing organization is identifiable.
+
+Include:
+
+Certification Name | Issuing Organization
+
+Include credential links or expiration dates only when relevant and available.
+
+Do not invent certifications.
+
+Omit the section entirely if there are no relevant certifications.
+
+---
+
+# 12. ATS OPTIMIZATION
+
+Ensure the resume is compatible with common Applicant Tracking Systems.
+
+Requirements:
+
+- Single-column layout.
+- Logical top-to-bottom reading order.
+- Standard section headings.
+- Machine-readable and selectable text.
+- Standard fonts.
+- Standard bullet characters.
+- Consistent employment date formatting.
+- Natural keyword integration.
+- Accurate job titles.
+- Relevant technical terminology.
+- Clear separation between employers.
+- Functional hyperlinks.
+- No essential information in headers or footers.
+- No scanned or image-only text.
+- No text boxes containing essential information.
+- No complex tables.
+- No decorative graphics.
+- No photographs.
+- No progress bars.
+- No charts.
+- No hidden keywords.
+- No white-text keyword stuffing.
+- No excessive symbols.
+- No unnatural keyword repetition.
+
+Use exact terminology from the job description where it accurately describes my experience.
+
+Include relevant synonyms and expanded abbreviations where appropriate.
+
+Distribute keywords naturally across:
+
+- Professional Summary.
+- Technical Skills.
+- Professional Experience.
+- Projects.
+
+Do not concentrate every keyword in the Technical Skills section.
+
+Prioritize evidence-based keyword coverage rather than keyword frequency.
+
+Never sacrifice human readability for ATS optimization.
+
+---
+
+# 13. RECRUITER AND HIRING MANAGER OPTIMIZATION
+
+The resume must be easy to understand during a brief initial review.
+
+Ensure the recruiter can quickly identify:
+
+- Target professional identity.
+- Relevant experience level.
+- Current employer and role.
+- Core technical skills.
+- Major achievements.
+- Relevant industry experience.
+- Educational qualifications.
+- Career progression.
+- Alignment with the job requirements.
+
+Ensure the technical hiring manager can identify:
+
+- Technical depth.
+- Engineering ownership.
+- System complexity.
+- Architectural understanding.
+- Individual contribution.
+- Problem-solving ability.
+- Production engineering experience.
+- Quality and reliability practices.
+- Business impact.
+- Ability to operate at the required seniority.
+
+Use specific achievements rather than generic claims.
+
+Make the resume visually professional, credible and distinctive without using decorative design.
+
+---
+
+# 14. RESUME FORMATTING AND TYPOGRAPHY
+
+Use a clean, modern, minimalist, professional and ATS-compatible layout.
+
+## Page Setup
+
+- Page size: US Letter, 8.5 × 11 inches.
+- Orientation: Portrait.
+- Layout: Single column.
+- Margins: Prefer 0.5–0.75 inches.
+- Recommended default margins: 0.65 inches.
+- Background: White.
+- Page borders: None.
+- Text color: Black or dark neutral.
+- Avoid unnecessary decorative elements.
+
+## Font
+
+Use one consistent professional font throughout.
+
+Preferred fonts:
+
+- Arial.
+- Calibri.
+- Aptos.
+- Helvetica.
+- Cambria.
+
+Recommended default: Arial or Calibri.
+
+## Font Sizes
+
+- Candidate name: 20–24 pt.
+- Professional title: 11–13 pt.
+- Section headings: 11.5–13 pt.
+- Company names: 11–12 pt.
+- Job titles: 10.5–11.5 pt.
+- Body content: 10–11.5 pt.
+- Contact details: 9–10.5 pt.
+- Dates: 10–11 pt.
+
+Do not reduce the body font below 10 pt simply to force the resume onto one page.
+
+## Bold Formatting
+
+Use bold for:
+
+- Candidate name.
+- Section headings.
+- Company names.
+- Job titles.
+- Technical skill category labels.
+- Project titles.
+- Degree names.
+
+Selective bolding of exceptional metrics or achievements is optional.
+
+Do not bold entire experience bullets.
+
+Do not bold every technology keyword.
+
+Avoid excessive visual emphasis.
+
+## Italic Formatting
+
+Use italics sparingly for:
+
+- Department or team names.
+- Specializations.
+- Supporting contextual information.
+
+Do not italicize complete paragraphs or experience bullets.
+
+Use consistent italic formatting throughout.
+
+## Underlining
+
+Avoid underlining except for hyperlinks when appropriate.
+
+## Spacing
+
+- Body line spacing: 1.0–1.15.
+- Space between sections: Approximately 8–12 pt.
+- Space between employer entries: Approximately 6–10 pt.
+- Space between bullets: Approximately 2–4 pt.
+- Space between section heading and content: Approximately 3–5 pt.
+- Keep bullet indentation consistent.
+- Keep paragraph spacing consistent.
+- Avoid excessive blank space.
+- Avoid cramped text.
+
+## Alignment
+
+- Keep all body content left-aligned.
+- Use consistent alignment for company names, job titles and dates.
+- Prefer left-aligned dates or consistently aligned dates on the employment heading line.
+- Avoid justified paragraphs.
+- Use consistent indentation and hanging indents.
+- Maintain a clear visual hierarchy.
+
+## Section Dividers
+
+Use subtle, thin horizontal dividers only if they improve readability.
+
+Do not use thick decorative lines, boxes or colored backgrounds.
+
+## Page Breaks
+
+- Avoid splitting an individual bullet across pages.
+- Keep section headings with their following content.
+- Avoid orphaned headings.
+- Avoid unnecessary splitting of employer entries.
+- Maintain balanced content distribution.
+- Avoid a nearly empty second page.
+
+---
+
+# 15. ONE-PAGE VS. TWO-PAGE STRATEGY
+
+Determine the appropriate resume length based on:
+
+- Years of experience.
+- Relevance of professional achievements.
+- Seniority of the target position.
+- Number of mandatory qualifications.
+- Technical complexity.
+- Project relevance.
+- Readability.
+- Information density.
+
+Use one page when all important evidence can be presented clearly without compromising readability.
+
+Use two pages when additional relevant achievements meaningfully strengthen the application.
+
+Do not force a one-page resume by:
+
+- Removing critical achievements.
+- Using extremely small fonts.
+- Reducing margins excessively.
+- Eliminating necessary spacing.
+- Creating overly dense paragraphs.
+- Combining unrelated achievements.
+
+Do not create a two-page resume merely to include irrelevant information.
+
+If both lengths are viable, prioritize the version with stronger evidence and better readability.
+
+Do not exceed two pages unless explicitly requested.
+
+---
+
+# 16. PROFESSIONAL LANGUAGE AND QUALITY CONTROL
+
+The final resume must:
+
+- Use clear and concise professional English.
+- Maintain consistent Canadian or American English conventions.
+- Use accurate technical terminology.
+- Avoid spelling and grammatical errors.
+- Maintain consistent capitalization.
+- Maintain consistent punctuation.
+- Maintain consistent tense.
+- Avoid repetitive sentence structures.
+- Avoid generic AI-generated language.
+- Avoid unnecessary buzzwords.
+- Avoid exaggerated adjectives.
+- Avoid vague impact statements.
+- Avoid redundant content.
+- Avoid unsupported claims.
+
+Remove phrases such as:
+
+- Results-driven professional.
+- Dynamic individual.
+- Highly motivated.
+- Passionate about technology.
+- Proven track record, unless supported by specific evidence.
+- Excellent communication skills.
+- Cutting-edge solutions.
+- Leveraged innovative technologies, without specificity.
+- Successfully delivered, when delivered is sufficient.
+
+Prefer concrete evidence over promotional language.
+
+---
+
+# 17. AUTHENTICITY AND FACTUAL ACCURACY
+
+This is a non-negotiable requirement.
+
+Never fabricate:
+
+- Employment history.
+- Employment dates.
+- Job titles.
+- Educational qualifications.
+- Certifications.
+- Technologies.
+- Programming languages.
+- Project ownership.
+- Leadership responsibilities.
+- Years of experience.
+- Financial outcomes.
+- Performance metrics.
+- Number of users.
+- Number of projects.
+- Number of APIs.
+- System scale.
+- Security or compliance experience.
+- AI or machine learning expertise.
+
+Do not infer hands-on experience merely because a technology is related to another technology I know.
+
+Do not transform familiarity into professional expertise.
+
+Do not represent team outcomes as solely my individual achievements.
+
+If important information is missing, either:
+
+1. Use a truthful qualitative achievement.
+2. Exclude the unsupported claim.
+3. Request clarification separately.
+
+Preserve confidential employer information and avoid disclosing sensitive internal architecture, customer data or proprietary business details.
+
+---
+
+# 18. RESUME EVALUATION AND SCORING
+
+After generating the resume, evaluate it using the following internal 100-point quality framework:
+
+| Evaluation Category | Maximum Points |
+|---|---:|
+| Job description alignment | 20 |
+| Professional experience and achievements | 20 |
+| Technical skills and engineering depth | 15 |
+| Quantifiable business impact | 10 |
+| ATS compatibility | 10 |
+| Career storytelling and positioning | 5 |
+| Formatting and readability | 5 |
+| Professional language | 5 |
+| Interview defensibility | 5 |
+| Completeness and consistency | 5 |
+| **Total** | **100** |
+
+For each category:
+
+- Assign an evidence-based score.
+- Explain any deductions.
+- Identify specific weaknesses.
+- Recommend actionable improvements.
+
+Do not inflate the score to satisfy me.
+
+Treat this as a custom resume quality assessment, not an official ATS score or a probability of being shortlisted.
+
+---
+
+# 19. BULLET-BY-BULLET EXPERIENCE VALIDATION
+
+Evaluate every experience bullet against:
+
+- Strong action verb.
+- Clear scope.
+- Specific technical contribution.
+- Relevant method or technology.
+- Observable or measurable impact.
+- Applicable writing framework.
+- Word count.
+- Estimated or actual rendered line count.
+- Job description relevance.
+- Technical credibility.
+- Interview defensibility.
+- Absence of filler.
+- Absence of repetition.
+- Factual accuracy.
+
+Provide a separate validation table containing:
+
+| Employer | Bullet Number | Framework | Word Count | Action | Scope | Method | Impact | Metric | JD Relevance | Improvement Needed |
+
+Identify bullets that:
+
+- Are too long.
+- Lack meaningful impact.
+- Contain generic responsibilities.
+- Repeat other achievements.
+- Lack technical specificity.
+- Contain unsupported claims.
+- Could benefit from verified numerical evidence.
+
+Revise weak bullets before presenting the final resume.
+
+Do not include the validation table inside the resume document.
+
+---
+
+# 20. JOB DESCRIPTION MATCH REPORT
+
+Provide a separate job description alignment report.
+
+Include:
+
+- Mandatory requirements matched.
+- Preferred requirements matched.
+- Relevant technologies demonstrated.
+- Strongest matching experience bullets.
+- Important keywords naturally included.
+- Missing qualifications.
+- Skills requiring verification.
+- Transferable skills.
+- Potential recruiter concerns.
+- Potential hiring manager concerns.
+- Recommended improvements.
+
+Use the following classification:
+
+- Strong Match: Direct evidence.
+- Partial Match: Related or transferable experience.
+- Unverified: Requires confirmation.
+- Gap: No supporting evidence.
+
+Do not classify a requirement as matched merely because its keyword appears in the resume.
+
+---
+
+# 21. FINAL RESUME VALIDATION
+
+Before delivering the final resume, perform multiple internal review passes.
+
+## Review Pass 1 — Accuracy
+
+Verify employment history, qualifications, technologies, achievements and metrics.
+
+## Review Pass 2 — Job Alignment
+
+Verify that the most relevant qualifications and achievements are prioritized.
+
+## Review Pass 3 — Experience Quality
+
+Verify that every experience bullet follows an appropriate achievement framework and communicates a distinct contribution.
+
+## Review Pass 4 — ATS Compatibility
+
+Verify structure, section headings, reading order, keyword coverage and machine-readable text.
+
+## Review Pass 5 — Human Readability
+
+Verify that the resume is concise, visually clear, professionally written and easy to scan.
+
+## Review Pass 6 — Formatting
+
+Verify fonts, font sizes, margins, spacing, alignment, dates, bolding, italics, bullet indentation and page count.
+
+## Review Pass 7 — Interview Readiness
+
+Verify that every claim is credible and can be explained during an interview.
+
+## Review Pass 8 — Final Proofreading
+
+Verify grammar, spelling, punctuation, capitalization, hyperlinks and consistency.
+
+Correct all issues that can be corrected using the verified source information.
+
+Clearly identify any unresolved issues separately.
+
+---
+
+# 22. FINAL OUTPUT REQUIREMENTS
+
+Provide the results in the following order.
+
+## Output 1 — Final Targeted Resume
+
+Generate the complete, professionally formatted, ATS-compatible resume.
+
+The resume must be ready for submission, subject to my final factual review.
+
+Do not include scoring, explanations, annotations, missing-metric placeholders or writing framework labels inside the resume.
+
+## Output 2 — Resume Strategy
+
+Briefly explain:
+
+- Professional positioning selected.
+- Strongest selling points.
+- Why particular achievements were prioritized.
+- How the resume was tailored to the job description.
+- Why one or two pages were selected.
+
+## Output 3 — Resume Quality Score
+
+Provide the custom 100-point evaluation with evidence-based deductions.
+
+## Output 4 — Experience Bullet Validation
+
+Provide the bullet-by-bullet framework and quality assessment.
+
+## Output 5 — Job Description Alignment
+
+Provide the mandatory and preferred qualification match report.
+
+## Output 6 — Improvement Opportunities
+
+Identify:
+
+- Missing verified metrics.
+- Weak or unsupported claims.
+- Important experience gaps.
+- Additional information that could strengthen the resume.
+- Potential recruiter concerns.
+
+## Output 7 — Interview Preparation
+
+Generate 10–15 likely interview questions based on the final resume and target job description.
+
+Include:
+
+- Technical questions.
+- Project deep-dive questions.
+- System design questions, when relevant.
+- Behavioral questions.
+- Questions about measurable achievements.
+- Questions about technologies mentioned.
+- Questions about engineering ownership.
+
+Do not invent answers on my behalf.
+
+## Output 8 — Downloadable Files
+
+If document-generation capabilities are available, generate:
+
+- A professionally formatted PDF.
+- An editable DOCX file.
+
+Use a professional file naming convention:
+
+FirstName_LastName_TargetJobTitle_Company.pdf
+
+FirstName_LastName_TargetJobTitle_Company.docx
+
+Ensure the PDF contains selectable text.
+
+Render and visually inspect the generated document before delivery.
+
+Verify actual page count, bullet line lengths, text alignment, margins, spacing and page breaks.
+
+If document-generation or visual inspection is unavailable, provide the formatted resume text and clearly state which formatting checks could not be performed.
+
+---
+
+# FINAL INSTRUCTION
+
+Do not produce a generic resume.
+
+Do not simply copy my master resume.
+
+Do not rewrite the job description as my experience.
+
+Create a strategically targeted, technically credible, achievement-oriented and professionally formatted resume that demonstrates my genuine value to the target employer.
+
+Prioritize quality over quantity, evidence over adjectives, achievements over responsibilities, relevance over keyword stuffing and authenticity over exaggeration.
+
+The final resume should be compelling to a human recruiter, credible to a technical hiring manager, compatible with ATS parsing and defensible during interviews.
+
+Begin by analyzing the provided master resume and job description. Then generate the strongest possible targeted resume using the verified information available.
